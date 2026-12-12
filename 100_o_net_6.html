@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 คำกริยา O-NET ป.6 แสนสนุก</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทยและอังกฤษที่อ่านง่าย น่ารัก เหมาะกับเด็กประถม -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- โหลด Tone.js สำหรับสร้างเสียงเอฟเฟกต์น่ารักๆ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- โหลด Canvas Confetti สำหรับเอฟเฟกต์ฉลองเมื่อชนะ -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Mali', 'Fredoka', sans-serif;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px), radial-gradient(#BFDBFE 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            user-select: none;
+        }
+
+        .font-eng {
+            font-family: 'Fredoka', 'Mali', sans-serif;
+        }
+
+        /* เอฟเฟกต์ปุ่มกดแบบ 3D น่ารักๆ */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* เอฟเฟกต์พลิกการ์ด (Flashcard) */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        /* เอฟเฟกต์สั่นเมื่อตอบผิด */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* เอฟเฟกต์เด้งดึ๋ง */
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- ส่วนหัวเว็บไซต์ (Header) -->
+    <header class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white shadow-lg sticky top-0 z-30 rounded-b-3xl">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="bg-white text-orange-500 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-md">
+                    📚
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-bold leading-tight drop-shadow">100 คำกริยา O-NET ป.6</h1>
+                    <p class="text-xs sm:text-sm text-amber-100 font-medium">ฝึกอ่าน จำศัพท์ สนุกได้ทุกวัน!</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- ตัวแสดงดาวสะสม -->
+                <div class="bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-2xl flex items-center gap-1.5 font-bold text-sm sm:text-base border border-white/40">
+                    <span>⭐</span>
+                    <span id="total-stars">0</span>
+                </div>
+                <!-- ปุ่มกลับหน้าหลัก -->
+                <button id="home-btn" onclick="goHome()" class="hidden bg-white text-orange-600 hover:bg-orange-50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl font-bold text-sm sm:text-base btn-3d flex items-center gap-1">
+                    <span>🏠</span> <span class="hidden sm:inline">เลือกชุดคำศัพท์</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก (Main Content) -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- หน้าจอที่ 1: หน้าเลือกชุดคำศัพท์ (10 ชุด ชุดละ 10 คำ) -->
+        <section id="home-view" class="space-y-6">
+            <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 text-center">
+                <h2 class="text-xl sm:text-2xl font-bold text-orange-600 mb-2">👋 สวัสดีจ้าเด็กๆ เลือกชุดคำศัพท์ที่อยากฝึกได้เลย!</h2>
+                <p class="text-slate-600 text-sm sm:text-base">แบ่งเป็น 10 ชุด ชุดละ 10 คำ กดที่ปุ่มเพื่อเริ่มฝึกอ่านออกเสียง เล่นเกมจับคู่ หรือทำแบบทดสอบได้เลยนะ</p>
+                
+                <!-- ปุ่มดูคำศัพท์ทั้งหมด 100 คำ -->
+                <div class="mt-4 flex flex-wrap justify-center gap-3">
+                    <button onclick="openAllWordsModal()" class="bg-sky-500 hover:bg-sky-600 text-white px-5 py-2.5 rounded-2xl font-bold text-sm sm:text-base btn-3d inline-flex items-center gap-2">
+                        <span>📖</span> ดูคำศัพท์ทั้งหมด 100 คำ (พร้อมเสียงอ่าน)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ตารางปุ่มเลือกชุดคำศัพท์ 1-10 -->
+            <div id="sets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- สร้างด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้าจอที่ 2: พื้นที่การเรียนรู้และเล่นเกมของชุดที่เลือก -->
+        <section id="study-view" class="hidden space-y-5">
+            <!-- แถบชื่อชุดคำศัพท์และแท็บเลือกโหมด -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span id="current-set-badge" class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-1">ชุดที่ 1</span>
+                        <h2 id="current-set-title" class="text-xl sm:text-2xl font-bold text-slate-800">คำศัพท์ลำดับที่ 1 - 10</h2>
+                    </div>
+                    <!-- ตัวเลือกชุดถัดไป/ก่อนหน้า -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeSet(-1)" id="prev-set-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-bold text-sm">◀ ชุดก่อนหน้า</button>
+                        <button onclick="changeSet(1)" id="next-set-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-bold text-sm">ชุดถัดไป ▶</button>
+                    </div>
+                </div>
+
+                <!-- แถบเมนูเลือกกิจกรรม 4 โหมด -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-4">
+                    <button onclick="switchMode('learn')" id="tab-learn" class="mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all bg-sky-500 text-white shadow-md">
+                        <span class="text-lg">🗣️</span>
+                        <span>1. ฝึกอ่านออกเสียง</span>
+                    </button>
+                    <button onclick="switchMode('match')" id="tab-match" class="mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-emerald-50">
+                        <span class="text-lg">🧩</span>
+                        <span>2. เกมจับคู่คำ</span>
+                    </button>
+                    <button onclick="switchMode('spell')" id="tab-spell" class="mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-amber-50">
+                        <span class="text-lg">🔤</span>
+                        <span>3. เกมสะกดคำ</span>
+                    </button>
+                    <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-purple-50">
+                        <span class="text-lg">🎯</span>
+                        <span>4. แบบทดสอบ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 1: ฝึกอ่านและออกเสียง (Flashcards + ตารางคำศัพท์) -->
+            <div id="mode-learn" class="space-y-6">
+                <!-- การ์ดคำศัพท์ขนาดใหญ่ (Flashcard) -->
+                <div class="max-w-lg mx-auto">
+                    <div class="flex justify-between items-center mb-2 px-2">
+                        <span class="text-sm font-bold text-slate-500">ใบที่ <span id="card-index">1</span> / 10</span>
+                        <button onclick="shuffleFlashcards()" class="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 px-3 py-1 rounded-xl font-bold flex items-center gap-1 transition">
+                            <span>🔀</span> สลับลำดับการ์ด
+                        </button>
+                    </div>
+
+                    <!-- ตัวการ์ด -->
+                    <div class="perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+                        <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+                            <!-- ด้านหน้าการ์ด: คำศัพท์ภาษาอังกฤษ + คำอ่าน -->
+                            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-6 flex flex-col items-center justify-between">
+                                <div class="w-full flex justify-between items-center">
+                                    <span id="card-number" class="bg-sky-100 text-sky-700 font-bold px-3 py-1 rounded-full text-sm">#1</span>
+                                    <span class="text-xs text-slate-400 font-medium">แตะที่การ์ดเพื่อดูคำแปล 🔄</span>
+                                </div>
+
+                                <div class="text-center my-auto">
+                                    <h3 id="card-eng" class="font-eng text-5xl sm:text-6xl font-bold text-slate-800 tracking-wide mb-2">be</h3>
+                                    <p id="card-phonetic" class="text-xl sm:text-2xl text-sky-600 font-bold">(บี)</p>
+                                </div>
+
+                                <!-- ปุ่มฟังเสียงอ่าน -->
+                                <div class="flex gap-3 w-full justify-center" onclick="event.stopPropagation()">
+                                    <button onclick="speakCurrentCard(1.0)" class="bg-sky-500 hover:bg-sky-600 text-white px-5 py-2.5 rounded-2xl font-bold text-base btn-3d flex items-center gap-2">
+                                        <span>🔊</span> ฟังเสียงปกติ
+                                    </button>
+                                    <button onclick="speakCurrentCard(0.6)" class="bg-amber-400 hover:bg-amber-500 text-white px-4 py-2.5 rounded-2xl font-bold text-base btn-3d flex items-center gap-1.5" title="ฟังเสียงช้าๆ ชัดๆ">
+                                        <span>🐢</span> ช้าๆ
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- ด้านหลังการ์ด: ความหมายภาษาไทย -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-amber-50 to-orange-100 rounded-3xl shadow-xl border-4 border-orange-300 p-6 flex flex-col items-center justify-between">
+                                <div class="w-full flex justify-between items-center">
+                                    <span class="bg-orange-200 text-orange-800 font-bold px-3 py-1 rounded-full text-sm">ความหมาย</span>
+                                    <span class="text-xs text-orange-600 font-medium">แตะเพื่อกลับด้าน 🔄</span>
+                                </div>
+
+                                <div class="text-center my-auto">
+                                    <p id="card-eng-small" class="font-eng text-2xl font-bold text-slate-500 mb-1">be (บี)</p>
+                                    <h3 id="card-thai" class="text-3xl sm:text-4xl font-bold text-orange-600 leading-snug">เป็น / อยู่ / คือ</h3>
+                                </div>
+
+                                <button onclick="event.stopPropagation(); speakCurrentCard(1.0)" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-2xl font-bold text-base btn-3d flex items-center gap-2">
+                                    <span>🔊</span> ฟังเสียงอีกครั้ง
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มเลื่อนการ์ด ซ้าย - ขวา -->
+                    <div class="flex justify-between items-center mt-4 gap-4">
+                        <button onclick="prevCard()" class="flex-1 bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 py-3 rounded-2xl font-bold text-base btn-3d">
+                            ⬅️ คำก่อนหน้า
+                        </button>
+                        <button onclick="nextCard()" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white py-3 rounded-2xl font-bold text-base btn-3d">
+                            คำถัดไป ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- รายการคำศัพท์ทั้ง 10 คำในชุดนี้ (กดฟังเสียงได้ทุกคำ) -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-100">
+                    <h3 class="font-bold text-lg text-slate-700 mb-3 flex items-center gap-2">
+                        <span>📋</span> คำศัพท์ทั้งหมดในชุดนี้ (กดปุ่มลำโพงเพื่อฟังเสียง)
+                    </h3>
+                    <div id="set-word-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- สร้างด้วย JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 2: เกมจับคู่คำศัพท์ (Matching Game) -->
+            <div id="mode-match" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-emerald-200">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-emerald-700">🧩 จับคู่คำศัพท์ภาษาอังกฤษกับคำแปล</h3>
+                            <p class="text-sm text-slate-500">กดเลือกคำศัพท์ฝั่งซ้าย แล้วกดเลือกคำแปลที่ถูกต้องฝั่งขวา (มีเสียงอ่านให้ด้วยนะ!)</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-bold text-sm">
+                                จับคู่ได้: <span id="match-score">0</span> / 10
+                            </span>
+                            <button onclick="initMatchGame()" class="bg-amber-400 hover:bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm btn-3d flex items-center gap-1">
+                                <span>🔄</span> เล่นใหม่ / สลับคำ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- กระดานเกมจับคู่ 2 คอลัมน์ -->
+                    <div id="match-board" class="grid grid-cols-2 gap-3 sm:gap-6">
+                        <div id="match-eng-col" class="space-y-2.5"></div>
+                        <div id="match-thai-col" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- กล่องแสดงความยินดีเมื่อจับคู่ครบ -->
+                    <div id="match-win-box" class="hidden text-center py-8 space-y-4">
+                        <div class="text-6xl">🎉🏆🎉</div>
+                        <h4 class="text-2xl sm:text-3xl font-bold text-emerald-600">เก่งมากเลย! จับคู่ครบทั้ง 10 คำแล้ว</h4>
+                        <p class="text-slate-600">ได้รับโบนัส +2 ดาว ⭐ กดเล่นอีกครั้งเพื่อสลับตำแหน่งคำศัพท์ฝึกความแม่นยำได้เลย!</p>
+                        <div class="flex justify-center gap-3 pt-2">
+                            <button onclick="initMatchGame()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-2xl font-bold text-lg btn-3d">
+                                🔄 เล่นใหม่อีกครั้ง (สลับตำแหน่ง)
+                            </button>
+                            <button onclick="switchMode('spell')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold text-lg btn-3d">
+                                🔤 ไปเล่นเกมสะกดคำต่อ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 3: เกมสะกดคำ (เรียงตัวอักษร) -->
+            <div id="mode-spell" class="hidden">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-amber-200 max-w-2xl mx-auto">
+                    <!-- ส่วนหัวเกมสะกดคำ -->
+                    <div id="spell-header" class="flex justify-between items-center mb-5">
+                        <span class="bg-amber-100 text-amber-800 font-bold px-4 py-1.5 rounded-full text-sm">
+                            คำที่ <span id="spell-q-num">1</span> / 10
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold px-4 py-1.5 rounded-full text-sm">
+                                สะกดถูก: <span id="spell-score">0</span>
+                            </span>
+                            <button onclick="initSpellGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-bold text-xs" title="เริ่มใหม่และสลับลำดับคำ">
+                                🔄 สลับคำ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- พื้นที่เล่นเกมสะกดคำ -->
+                    <div id="spell-body" class="space-y-6 text-center">
+                        <!-- โจทย์ความหมายและเสียงอ่าน -->
+                        <div class="bg-amber-50 rounded-3xl p-5 border-2 border-amber-100">
+                            <p class="text-xs sm:text-sm font-bold text-amber-600 mb-1">เรียงตัวอักษรให้ตรงกับคำแปลนี้:</p>
+                            <h3 id="spell-thai-prompt" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">วิ่ง</h3>
+                            <div class="flex justify-center gap-2">
+                                <button onclick="speakSpellWord(0.95)" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-2xl font-bold text-sm btn-3d inline-flex items-center gap-1.5">
+                                    <span>🔊</span> ฟังเสียงอ่าน
+                                </button>
+                                <button onclick="speakSpellWord(0.6)" class="bg-white hover:bg-amber-100 text-amber-700 border border-amber-300 px-3 py-2 rounded-2xl font-bold text-sm btn-3d inline-flex items-center gap-1">
+                                    <span>🐢</span> ช้าๆ
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ช่องวางตัวอักษรคำตอบ (Answer Slots) -->
+                        <div>
+                            <p class="text-xs text-slate-400 mb-2 font-medium">แตะตัวอักษรด้านล่างเพื่อเรียงคำ (แตะที่ช่องคำตอบเพื่อลบออก)</p>
+                            <div id="spell-answer-slots" class="flex flex-wrap justify-center gap-2 min-h-[3.75rem] p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-amber-300">
+                                <!-- สร้างช่องตัวอักษรด้วย JS -->
+                            </div>
+                        </div>
+
+                        <!-- แป้นตัวอักษรที่สลับตำแหน่งแล้ว (Letter Tiles) -->
+                        <div id="spell-letter-pool" class="flex flex-wrap justify-center gap-2.5 py-2">
+                            <!-- สร้างปุ่มตัวอักษรด้วย JS -->
+                        </div>
+
+                        <!-- ปุ่มตัวช่วยและล้างคำตอบ -->
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button onclick="clearSpellAnswer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-2xl font-bold text-sm btn-3d flex items-center gap-1.5">
+                                <span>⌫</span> ล้างตัวอักษร
+                            </button>
+                            <button onclick="useSpellHint()" id="spell-hint-btn" class="bg-sky-100 hover:bg-sky-200 text-sky-700 px-4 py-2.5 rounded-2xl font-bold text-sm btn-3d flex items-center gap-1.5">
+                                <span>💡</span> ขอตัวช่วย (ใบ้ 1 ตัว)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- หน้าสรุปผลเกมสะกดคำ -->
+                    <div id="spell-result" class="hidden text-center py-6 space-y-4">
+                        <div class="text-6xl">✍️🌟🎉</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-amber-600">สะกดคำครบทั้ง 10 คำแล้ว!</h3>
+                        <p class="text-xl font-bold text-slate-700">
+                            หนูสะกดถูกต้อง <span id="spell-final-score" class="text-3xl text-emerald-600">10</span> / 10 คำ
+                        </p>
+                        <p class="text-slate-600">ได้รับโบนัส +3 ดาว ⭐ เก่งมากๆ เลยจ้า!</p>
+
+                        <div class="flex flex-wrap justify-center gap-3 pt-4">
+                            <button onclick="initSpellGame()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold text-base btn-3d">
+                                🔄 เล่นเกมสะกดคำใหม่ (สลับคำ)
+                            </button>
+                            <button onclick="switchMode('quiz')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-2xl font-bold text-base btn-3d">
+                                🎯 ไปทำแบบทดสอบต่อ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 4: แบบทดสอบท้าทาย (Quiz) -->
+            <div id="mode-quiz" class="hidden">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-purple-200 max-w-2xl mx-auto">
+                    <!-- ส่วนหัวแบบทดสอบ -->
+                    <div id="quiz-header" class="flex justify-between items-center mb-6">
+                        <span class="bg-purple-100 text-purple-800 font-bold px-4 py-1.5 rounded-full text-sm">
+                            ข้อที่ <span id="quiz-q-num">1</span> / 10
+                        </span>
+                        <span class="bg-amber-100 text-amber-800 font-bold px-4 py-1.5 rounded-full text-sm">
+                            คะแนน: <span id="quiz-score">0</span>
+                        </span>
+                    </div>
+
+                    <!-- คำถาม -->
+                    <div id="quiz-body" class="text-center space-y-6">
+                        <div class="bg-purple-50 rounded-3xl p-6 border-2 border-purple-100">
+                            <p class="text-sm text-purple-600 font-bold mb-1">คำกริยานี้แปลว่าอะไรเอ่ย?</p>
+                            <h3 id="quiz-question-word" class="font-eng text-4xl sm:text-5xl font-bold text-slate-800 mb-3">run</h3>
+                            <button onclick="speakQuizWord()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-2xl font-bold text-sm btn-3d inline-flex items-center gap-1.5">
+                                <span>🔊</span> ฟังเสียงคำศัพท์
+                            </button>
+                        </div>
+
+                        <!-- ตัวเลือก 4 ข้อ -->
+                        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- สร้างด้วย JS -->
+                        </div>
+                    </div>
+
+                    <!-- หน้าสรุปผลคะแนนแบบทดสอบ -->
+                    <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                        <div id="quiz-result-emoji" class="text-6xl">🌟</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-purple-700">ทำแบบทดสอบครบแล้ว!</h3>
+                        <p class="text-xl font-bold text-slate-700">
+                            หนูได้คะแนน <span id="quiz-final-score" class="text-3xl text-emerald-600">8</span> / 10 คะแนน
+                        </p>
+                        <p id="quiz-feedback-text" class="text-slate-600">เก่งมากๆ เลยจ้า!</p>
+
+                        <div class="flex flex-wrap justify-center gap-3 pt-4">
+                            <button onclick="initQuiz()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-2xl font-bold text-base btn-3d">
+                                🔄 ทำแบบทดสอบใหม่ (สลับข้อ)
+                            </button>
+                            <button onclick="changeSet(1)" id="quiz-next-set-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-2xl font-bold text-base btn-3d">
+                                ฝึกชุดถัดไป ➡️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- หน้าต่างแสดงคำศัพท์ทั้งหมด 100 คำ (Modal) -->
+    <div id="all-words-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border-4 border-sky-200 overflow-hidden">
+            <div class="p-4 sm:p-5 bg-sky-50 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-xl font-bold text-sky-800">📖 คลังคำกริยา O-NET ป.6 ทั้งหมด 100 คำ</h3>
+                    <p class="text-xs sm:text-sm text-slate-500">กดที่คำศัพท์ใดก็ได้เพื่อฟังเสียงอ่านภาษาอังกฤษ</p>
+                </div>
+                <button onclick="closeAllWordsModal()" class="bg-rose-500 hover:bg-rose-600 text-white w-9 h-9 rounded-full font-bold text-lg flex items-center justify-center shadow">
+                    ✕
+                </button>
+            </div>
+            <!-- ช่องค้นหาคำศัพท์ -->
+            <div class="p-3 bg-white border-b border-slate-100">
+                <input type="text" id="search-word-input" oninput="filterAllWords()" placeholder="🔍 พิมพ์ค้นหาคำศัพท์ภาษาอังกฤษ หรือคำแปลภาษาไทย..." class="w-full px-4 py-2 rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-sm sm:text-base">
+            </div>
+            <!-- รายการคำศัพท์ 100 คำ -->
+            <div id="all-words-container" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                <!-- สร้างด้วย JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="text-center py-4 text-xs sm:text-sm text-slate-400 font-medium">
+        สื่อการสอนภาษาอังกฤษระดับประถมศึกษา • คำกริยาที่ออกบ่อยใน O-NET ป.6 (100 คำ)
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. ฐานข้อมูลคำกริยาทั้ง 100 คำ (ตรงตามใบงานของคุณครูทุกคำ)
+        // ==========================================
+        const VERBS_DATA = [
+            // ชุดที่ 1 (1-10)
+            { id: 1, eng: "be", phonetic: "บี", thai: "เป็น / อยู่ / คือ" },
+            { id: 2, eng: "have", phonetic: "แฮฟ", thai: "มี" },
+            { id: 3, eng: "do", phonetic: "ดู", thai: "ทำ" },
+            { id: 4, eng: "go", phonetic: "โก", thai: "ไป" },
+            { id: 5, eng: "come", phonetic: "คัม", thai: "มา" },
+            { id: 6, eng: "get", phonetic: "เก็ต", thai: "ได้รับ / เอา" },
+            { id: 7, eng: "make", phonetic: "เมค", thai: "ทำ / สร้าง" },
+            { id: 8, eng: "take", phonetic: "เทค", thai: "เอา / พา" },
+            { id: 9, eng: "give", phonetic: "กิฟ", thai: "ให้" },
+            { id: 10, eng: "see", phonetic: "ซี", thai: "เห็น" },
+
+            // ชุดที่ 2 (11-20)
+            { id: 11, eng: "look", phonetic: "ลุค", thai: "มอง" },
+            { id: 12, eng: "watch", phonetic: "วอทช์", thai: "ดู (ทีวี/การแสดง)" },
+            { id: 13, eng: "listen", phonetic: "ลิซเซิน", thai: "ฟัง" },
+            { id: 14, eng: "hear", phonetic: "เฮียร์", thai: "ได้ยิน" },
+            { id: 15, eng: "say", phonetic: "เซย์", thai: "พูด" },
+            { id: 16, eng: "tell", phonetic: "เทล", thai: "บอก" },
+            { id: 17, eng: "speak", phonetic: "สปีค", thai: "พูด" },
+            { id: 18, eng: "talk", phonetic: "ทอล์ค", thai: "สนทนา" },
+            { id: 19, eng: "ask", phonetic: "อาสก์", thai: "ถาม" },
+            { id: 20, eng: "answer", phonetic: "แอนเซอร์", thai: "ตอบ" },
+
+            // ชุดที่ 3 (21-30)
+            { id: 21, eng: "eat", phonetic: "อีท", thai: "กิน" },
+            { id: 22, eng: "drink", phonetic: "ดริงก์", thai: "ดื่ม" },
+            { id: 23, eng: "sleep", phonetic: "สลีป", thai: "นอน" },
+            { id: 24, eng: "wake", phonetic: "เวค", thai: "ตื่น" },
+            { id: 25, eng: "run", phonetic: "รัน", thai: "วิ่ง" },
+            { id: 26, eng: "walk", phonetic: "วอล์ค", thai: "เดิน" },
+            { id: 27, eng: "play", phonetic: "เพลย์", thai: "เล่น" },
+            { id: 28, eng: "work", phonetic: "เวิร์ค", thai: "ทำงาน" },
+            { id: 29, eng: "study", phonetic: "สตัดดี", thai: "เรียน" },
+            { id: 30, eng: "read", phonetic: "รีด", thai: "อ่าน" },
+
+            // ชุดที่ 4 (31-40)
+            { id: 31, eng: "write", phonetic: "ไรท์", thai: "เขียน" },
+            { id: 32, eng: "draw", phonetic: "ดรอว์", thai: "วาด" },
+            { id: 33, eng: "sing", phonetic: "ซิง", thai: "ร้องเพลง" },
+            { id: 34, eng: "dance", phonetic: "แดนซ์", thai: "เต้น" },
+            { id: 35, eng: "open", phonetic: "โอเพ่น", thai: "เปิด" },
+            { id: 36, eng: "close", phonetic: "โคลส", thai: "ปิด" },
+            { id: 37, eng: "start", phonetic: "สตาร์ต", thai: "เริ่ม" },
+            { id: 38, eng: "finish", phonetic: "ฟินิช", thai: "เสร็จ" },
+            { id: 39, eng: "stop", phonetic: "สต็อป", thai: "หยุด" },
+            { id: 40, eng: "wait", phonetic: "เวท", thai: "รอ" },
+
+            // ชุดที่ 5 (41-50)
+            { id: 41, eng: "help", phonetic: "เฮลป์", thai: "ช่วย" },
+            { id: 42, eng: "like", phonetic: "ไลค์", thai: "ชอบ" },
+            { id: 43, eng: "love", phonetic: "ลัฟ", thai: "รัก" },
+            { id: 44, eng: "hate", phonetic: "เฮท", thai: "เกลียด" },
+            { id: 45, eng: "want", phonetic: "วอนท์", thai: "ต้องการ" },
+            { id: 46, eng: "need", phonetic: "นีด", thai: "จำเป็น" },
+            { id: 47, eng: "use", phonetic: "ยูส", thai: "ใช้" },
+            { id: 48, eng: "find", phonetic: "ไฟนด์", thai: "หา / พบ" },
+            { id: 49, eng: "know", phonetic: "โนว์", thai: "รู้" },
+            { id: 50, eng: "think", phonetic: "ธิงค์", thai: "คิด" },
+
+            // ชุดที่ 6 (51-60)
+            { id: 51, eng: "learn", phonetic: "เลิร์น", thai: "เรียนรู้" },
+            { id: 52, eng: "teach", phonetic: "ทีช", thai: "สอน" },
+            { id: 53, eng: "buy", phonetic: "บาย", thai: "ซื้อ" },
+            { id: 54, eng: "sell", phonetic: "เซล", thai: "ขาย" },
+            { id: 55, eng: "pay", phonetic: "เพย์", thai: "จ่ายเงิน" },
+            { id: 56, eng: "travel", phonetic: "แทรเวล", thai: "เดินทาง" },
+            { id: 57, eng: "visit", phonetic: "วิซิท", thai: "เยี่ยม" },
+            { id: 58, eng: "live", phonetic: "ลิฟ", thai: "อาศัยอยู่" },
+            { id: 59, eng: "stay", phonetic: "สเตย์", thai: "พัก / อยู่" },
+            { id: 60, eng: "move", phonetic: "มูฟ", thai: "เคลื่อนที่ / ย้าย" },
+
+            // ชุดที่ 7 (61-70)
+            { id: 61, eng: "clean", phonetic: "คลีน", thai: "ทำความสะอาด" },
+            { id: 62, eng: "wash", phonetic: "วอช", thai: "ล้าง" },
+            { id: 63, eng: "cook", phonetic: "คุค", thai: "ทำอาหาร" },
+            { id: 64, eng: "cut", phonetic: "คัต", thai: "ตัด" },
+            { id: 65, eng: "put", phonetic: "พุท", thai: "วาง" },
+            { id: 66, eng: "carry", phonetic: "แคร์รี", thai: "ถือ / แบก" },
+            { id: 67, eng: "bring", phonetic: "บริง", thai: "นำมา" },
+            { id: 68, eng: "send", phonetic: "เซนด์", thai: "ส่ง" },
+            { id: 69, eng: "build", phonetic: "บิลด์", thai: "สร้าง" },
+            { id: 70, eng: "break", phonetic: "เบรก", thai: "ทำแตก / พัง" },
+
+            // ชุดที่ 8 (71-80)
+            { id: 71, eng: "choose", phonetic: "ชูส", thai: "เลือก" },
+            { id: 72, eng: "change", phonetic: "เชนจ์", thai: "เปลี่ยน" },
+            { id: 73, eng: "follow", phonetic: "ฟอลโลว์", thai: "ตาม" },
+            { id: 74, eng: "lead", phonetic: "ลีด", thai: "นำ" },
+            { id: 75, eng: "win", phonetic: "วิน", thai: "ชนะ" },
+            { id: 76, eng: "lose", phonetic: "ลูซ", thai: "แพ้ / ทำหาย" },
+            { id: 77, eng: "try", phonetic: "ไทร", thai: "พยายาม" },
+            { id: 78, eng: "practice", phonetic: "แพรคทิส", thai: "ฝึกฝน" },
+            { id: 79, eng: "remember", phonetic: "รีเมมเบอร์", thai: "จำ" },
+            { id: 80, eng: "forget", phonetic: "ฟอร์เก็ต", thai: "ลืม" },
+
+            // ชุดที่ 9 (81-90)
+            { id: 81, eng: "meet", phonetic: "มีท", thai: "พบ" },
+            { id: 82, eng: "call", phonetic: "คอล", thai: "โทร / เรียก" },
+            { id: 83, eng: "invite", phonetic: "อินไวท์", thai: "เชิญ" },
+            { id: 84, eng: "join", phonetic: "จอยน์", thai: "เข้าร่วม" },
+            { id: 85, eng: "decide", phonetic: "ดิไซด์", thai: "ตัดสินใจ" },
+            { id: 86, eng: "plan", phonetic: "แพลน", thai: "วางแผน" },
+            { id: 87, eng: "prepare", phonetic: "พรีแพร์", thai: "เตรียม" },
+            { id: 88, eng: "arrive", phonetic: "อะไรฟ์", thai: "มาถึง" },
+            { id: 89, eng: "leave", phonetic: "ลีฟ", thai: "ออกเดินทาง / จากไป" },
+            { id: 90, eng: "return", phonetic: "รีเทิร์น", thai: "กลับ" },
+
+            // ชุดที่ 10 (91-100)
+            { id: 91, eng: "show", phonetic: "โชว์", thai: "แสดง" },
+            { id: 92, eng: "hide", phonetic: "ไฮด์", thai: "ซ่อน" },
+            { id: 93, eng: "share", phonetic: "แชร์", thai: "แบ่งปัน" },
+            { id: 94, eng: "protect", phonetic: "โพรเทค", thai: "ปกป้อง" },
+            { id: 95, eng: "save", phonetic: "เซฟ", thai: "ประหยัด / ช่วย" },
+            { id: 96, eng: "climb", phonetic: "ไคลม์", thai: "ปีน" },
+            { id: 97, eng: "swim", phonetic: "สวิม", thai: "ว่ายน้ำ" },
+            { id: 98, eng: "fly", phonetic: "ฟลาย", thai: "บิน" },
+            { id: 99, eng: "catch", phonetic: "แคช", thai: "จับ" },
+            { id: 100, eng: "throw", phonetic: "โธรว์", thai: "ขว้าง" }
+        ];
+
+        // ==========================================
+        // 2. ตัวแปรสถานะของแอปพลิเคชัน (State)
+        // ==========================================
+        let currentSetIndex = 0; // 0 ถึง 9 (แทนชุดที่ 1 ถึง 10)
+        let currentMode = 'learn'; // 'learn', 'match', 'quiz'
+        let totalStars = parseInt(localStorage.getItem('onet_verbs_stars') || '0');
+        let completedSets = JSON.parse(localStorage.getItem('onet_verbs_completed') || '{}');
+
+        // สถานะโหมด Flashcard
+        let flashcardWords = [];
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        // สถานะโหมดเกมจับคู่
+        let selectedEngBtn = null;
+        let selectedThaiBtn = null;
+        let matchedCount = 0;
+
+        // สถานะโหมดเกมสะกดคำ
+        let spellWords = [];
+        let currentSpellIdx = 0;
+        let spellScore = 0;
+        let spellLetterPool = []; // [{ char, used, id }]
+        let spellUserSlots = [];  // [poolItemId หรือ null]
+        let isSpellChecking = false;
+
+        // สถานะโหมดแบบทดสอบ
+        let quizQuestions = [];
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let isQuizAnswering = false;
+
+        // ==========================================
+        // 3. ระบบเสียงพูด (Web Speech API) และเสียงเอฟเฟกต์ (Tone.js)
+        // ==========================================
+        let preferredVoice = null;
+
+        // ค้นหาเสียงภาษาอังกฤษที่ชัดใสและเป็นธรรมชาติที่สุดในเครื่อง
+        function loadBestEnglishVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // ลำดับความสำคัญของเสียงคุณภาพสูง (เสียงผู้หญิง/เสียงธรรมชาติ ไม่แหบ)
+            const priorityKeywords = [
+                'Google US English',
+                'Microsoft Aria',
+                'Microsoft Jenny',
+                'Samantha',
+                'Google UK English Female',
+                'Microsoft Zira',
+                'Natural'
+            ];
+
+            for (const keyword of priorityKeywords) {
+                const found = voices.find(v => v.name.includes(keyword) && v.lang.startsWith('en'));
+                if (found) {
+                    preferredVoice = found;
+                    return;
+                }
+            }
+
+            // หากไม่พบชื่อข้างต้น ให้เลือกเสียง en-US หรือ en-GB ตัวแรกที่ไม่ใช่เสียงหุ่นยนต์รุ่นเก่า
+            preferredVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBestEnglishVoice();
+            window.speechSynthesis.onvoiceschanged = loadBestEnglishVoice;
+        }
+
+        function speakWord(text, rate = 0.95) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // หยุดเสียงเก่าก่อนพูดใหม่
+                if (!preferredVoice) loadBestEnglishVoice();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                utterance.lang = 'en-US';
+                utterance.rate = rate;
+                utterance.pitch = 1.0; // ใช้โทนเสียงปกติ (1.0) เพื่อไม่ให้เสียงแตกหรือแหบ
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // เสียงเอฟเฟกต์น่ารักๆ ด้วย Tone.js
+        let synth = null;
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSoundEffect(type) {
+            try {
+                initAudio();
+                if (!synth) return;
+                if (Tone.context.state !== 'running') Tone.start();
+
+                const now = Tone.now();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.16);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "16n", now);
+                    synth.triggerAttackRelease("Eb3", "8n", now + 0.1);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.3);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("G4", "32n", now);
+                }
+            } catch (e) {
+                // ข้ามหากเบราว์เซอร์ยังไม่พร้อมเล่นเสียง
+            }
+        }
+
+        // ฟังก์ชันสลับตำแหน่งอาร์เรย์ (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function addStars(amount) {
+            totalStars += amount;
+            localStorage.setItem('onet_verbs_stars', totalStars);
+            document.getElementById('total-stars').textContent = totalStars;
+        }
+
+        // ==========================================
+        // 4. การจัดการหน้าหลัก (เลือกชุดคำศัพท์ 1-10)
+        // ==========================================
+        function renderHomeSets() {
+            document.getElementById('total-stars').textContent = totalStars;
+            const grid = document.getElementById('sets-grid');
+            grid.innerHTML = '';
+
+            const colors = [
+                'from-rose-400 to-pink-500 border-rose-200',
+                'from-orange-400 to-amber-500 border-orange-200',
+                'from-amber-400 to-yellow-500 border-amber-200',
+                'from-lime-500 to-green-500 border-lime-200',
+                'from-emerald-400 to-teal-500 border-emerald-200',
+                'from-cyan-400 to-sky-500 border-cyan-200',
+                'from-sky-400 to-blue-500 border-sky-200',
+                'from-indigo-400 to-violet-500 border-indigo-200',
+                'from-purple-400 to-fuchsia-500 border-purple-200',
+                'from-pink-500 to-rose-500 border-pink-200'
+            ];
+
+            for (let i = 0; i < 10; i++) {
+                const startNum = i * 10 + 1;
+                const endNum = (i + 1) * 10;
+                const setWords = VERBS_DATA.slice(i * 10, (i + 1) * 10);
+                const previewWords = setWords.slice(0, 3).map(w => w.eng).join(', ') + '...';
+                const isDone = completedSets[i];
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-4 shadow-md border-2 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between btn-3d ${isDone ? 'border-emerald-400' : 'border-slate-100'}`;
+                card.onclick = () => openSet(i);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="bg-gradient-to-r ${colors[i]} text-white font-bold px-3.5 py-1 rounded-2xl text-sm shadow-sm">
+                                ชุดที่ ${i + 1}
+                            </span>
+                            <span class="text-lg">${isDone ? '🏅' : '⭐'}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">คำที่ ${startNum} - ${endNum}</h3>
+                        <p class="font-eng text-sm text-slate-500 mt-1">${previewWords}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-sky-600">
+                        <span>10 คำศัพท์</span>
+                        <span class="bg-sky-50 px-2.5 py-1 rounded-xl">เริ่มฝึกเลย ▶</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        function goHome() {
+            playSoundEffect('click');
+            document.getElementById('study-view').classList.add('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            renderHomeSets();
+        }
+
+        function openSet(setIdx) {
+            playSoundEffect('click');
+            currentSetIndex = setIdx;
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('study-view').classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+
+            const startNum = setIdx * 10 + 1;
+            const endNum = (setIdx + 1) * 10;
+            document.getElementById('current-set-badge').textContent = `ชุดที่ ${setIdx + 1} จาก 10`;
+            document.getElementById('current-set-title').textContent = `คำกริยาลำดับที่ ${startNum} - ${endNum}`;
+
+            // จัดการปุ่มชุดก่อนหน้า/ถัดไป
+            document.getElementById('prev-set-btn').disabled = (setIdx === 0);
+            document.getElementById('prev-set-btn').style.opacity = (setIdx === 0) ? '0.4' : '1';
+            document.getElementById('next-set-btn').disabled = (setIdx === 9);
+            document.getElementById('next-set-btn').style.opacity = (setIdx === 9) ? '0.4' : '1';
+
+            // เริ่มต้นที่โหมดฝึกอ่านออกเสียง
+            switchMode('learn');
+        }
+
+        function changeSet(delta) {
+            const newIdx = currentSetIndex + delta;
+            if (newIdx >= 0 && newIdx < 10) {
+                openSet(newIdx);
+            }
+        }
+
+        function switchMode(mode) {
+            playSoundEffect('click');
+            currentMode = mode;
+
+            // ซ่อนทุกโหมด
+            document.getElementById('mode-learn').classList.add('hidden');
+            document.getElementById('mode-match').classList.add('hidden');
+            document.getElementById('mode-spell').classList.add('hidden');
+            document.getElementById('mode-quiz').classList.add('hidden');
+
+            // รีเซ็ตสีแท็บ
+            const tabs = {
+                learn: 'bg-sky-500 text-white shadow-md',
+                match: 'bg-emerald-500 text-white shadow-md',
+                spell: 'bg-amber-500 text-white shadow-md',
+                quiz: 'bg-purple-500 text-white shadow-md'
+            };
+
+            ['learn', 'match', 'spell', 'quiz'].forEach(m => {
+                const el = document.getElementById(`tab-${m}`);
+                if (m === mode) {
+                    el.className = `mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all ${tabs[m]}`;
+                } else {
+                    el.className = `mode-tab py-2.5 px-2 sm:px-3 rounded-2xl font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200`;
+                }
+            });
+
+            // แสดงโหมดที่เลือกและโหลดข้อมูล
+            document.getElementById(`mode-${mode}`).classList.remove('hidden');
+            if (mode === 'learn') initLearnMode();
+            if (mode === 'match') initMatchGame();
+            if (mode === 'spell') initSpellGame();
+            if (mode === 'quiz') initQuiz();
+        }
+
+        // ==========================================
+        // 5. โหมดที่ 1: ฝึกอ่านและออกเสียง (Flashcards)
+        // ==========================================
+        function initLearnMode() {
+            const rawWords = VERBS_DATA.slice(currentSetIndex * 10, (currentSetIndex + 1) * 10);
+            flashcardWords = [...rawWords];
+            currentCardIdx = 0;
+            isCardFlipped = false;
+            updateFlashcardUI();
+            renderSetWordList(rawWords);
+        }
+
+        function shuffleFlashcards() {
+            playSoundEffect('click');
+            flashcardWords = shuffleArray(flashcardWords);
+            currentCardIdx = 0;
+            isCardFlipped = false;
+            updateFlashcardUI();
+        }
+
+        function updateFlashcardUI() {
+            const word = flashcardWords[currentCardIdx];
+            const inner = document.getElementById('flashcard-inner');
+            
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+
+            document.getElementById('card-index').textContent = currentCardIdx + 1;
+            document.getElementById('card-number').textContent = `#${word.id}`;
+            document.getElementById('card-eng').textContent = word.eng;
+            document.getElementById('card-phonetic').textContent = `(${word.phonetic})`;
+            document.getElementById('card-eng-small').textContent = `${word.eng} (${word.phonetic})`;
+            document.getElementById('card-thai').textContent = word.thai;
+        }
+
+        function flipCard() {
+            playSoundEffect('click');
+            isCardFlipped = !isCardFlipped;
+            updateFlashcardUI();
+        }
+
+        function nextCard() {
+            playSoundEffect('click');
+            currentCardIdx = (currentCardIdx + 1) % flashcardWords.length;
+            isCardFlipped = false;
+            updateFlashcardUI();
+            speakCurrentCard(0.95);
+        }
+
+        function prevCard() {
+            playSoundEffect('click');
+            currentCardIdx = (currentCardIdx - 1 + flashcardWords.length) % flashcardWords.length;
+            isCardFlipped = false;
+            updateFlashcardUI();
+            speakCurrentCard(0.95);
+        }
+
+        function speakCurrentCard(rate) {
+            const word = flashcardWords[currentCardIdx];
+            speakWord(word.eng, rate);
+        }
+
+        function renderSetWordList(words) {
+            const container = document.getElementById('set-word-list');
+            container.innerHTML = '';
+            words.forEach(w => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between bg-slate-50 hover:bg-sky-50 border border-slate-200 rounded-2xl px-4 py-2.5 transition cursor-pointer';
+                item.onclick = () => speakWord(w.eng, 0.95);
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-bold bg-white text-slate-500 w-7 h-7 rounded-full flex items-center justify-center border border-slate-200">${w.id}</span>
+                        <div>
+                            <span class="font-eng font-bold text-lg text-slate-800">${w.eng}</span>
+                            <span class="text-sm text-sky-600 font-medium">(${w.phonetic})</span>
+                            <div class="text-sm text-slate-600 font-semibold">${w.thai}</div>
+                        </div>
+                    </div>
+                    <button class="bg-sky-100 hover:bg-sky-200 text-sky-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" title="ฟังเสียง">
+                        🔊
+                    </button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // ==========================================
+        // 6. โหมดที่ 2: เกมจับคู่คำศัพท์ (Matching Game)
+        // ==========================================
+        function initMatchGame() {
+            const setWords = VERBS_DATA.slice(currentSetIndex * 10, (currentSetIndex + 1) * 10);
+            const shuffledEng = shuffleArray(setWords);
+            const shuffledThai = shuffleArray(setWords);
+
+            selectedEngBtn = null;
+            selectedThaiBtn = null;
+            matchedCount = 0;
+
+            document.getElementById('match-score').textContent = '0';
+            document.getElementById('match-win-box').classList.add('hidden');
+            document.getElementById('match-board').classList.remove('hidden');
+
+            const engCol = document.getElementById('match-eng-col');
+            const thaiCol = document.getElementById('match-thai-col');
+            engCol.innerHTML = '';
+            thaiCol.innerHTML = '';
+
+            // สร้างปุ่มฝั่งภาษาอังกฤษ
+            shuffledEng.forEach(word => {
+                const btn = document.createElement('button');
+                btn.dataset.id = word.id;
+                btn.className = 'w-full py-3 px-3 sm:px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 font-eng font-bold text-base sm:text-xl text-slate-800 shadow-sm transition-all flex items-center justify-between';
+                btn.innerHTML = `<span>${word.eng}</span> <span class="text-sm text-slate-400">🔊</span>`;
+                btn.onclick = () => handleMatchSelect('eng', btn, word);
+                engCol.appendChild(btn);
+            });
+
+            // สร้างปุ่มฝั่งคำแปลภาษาไทย
+            shuffledThai.forEach(word => {
+                const btn = document.createElement('button');
+                btn.dataset.id = word.id;
+                btn.className = 'w-full py-3 px-3 sm:px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 font-bold text-sm sm:text-base text-slate-700 shadow-sm transition-all text-left sm:text-center';
+                btn.textContent = word.thai;
+                btn.onclick = () => handleMatchSelect('thai', btn, word);
+                thaiCol.appendChild(btn);
+            });
+        }
+
+        function handleMatchSelect(side, btn, word) {
+            if (btn.disabled) return;
+
+            if (side === 'eng') {
+                speakWord(word.eng, 0.95);
+                if (selectedEngBtn) {
+                    selectedEngBtn.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+                }
+                selectedEngBtn = btn;
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+            } else {
+                playSoundEffect('click');
+                if (selectedThaiBtn) {
+                    selectedThaiBtn.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+                }
+                selectedThaiBtn = btn;
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+            }
+
+            // ตรวจสอบเมื่อเลือกครบทั้ง 2 ฝั่ง
+            if (selectedEngBtn && selectedThaiBtn) {
+                const isMatch = selectedEngBtn.dataset.id === selectedThaiBtn.dataset.id;
+                const engEl = selectedEngBtn;
+                const thaiEl = selectedThaiBtn;
+                selectedEngBtn = null;
+                selectedThaiBtn = null;
+
+                if (isMatch) {
+                    // จับคู่ถูกต้อง!
+                    playSoundEffect('correct');
+                    matchedCount++;
+                    document.getElementById('match-score').textContent = matchedCount;
+
+                    [engEl, thaiEl].forEach(el => {
+                        el.disabled = true;
+                        el.className = 'w-full py-3 px-3 sm:px-4 rounded-2xl border-2 border-emerald-400 bg-emerald-100 text-emerald-700 font-bold text-sm sm:text-base opacity-60 transition-all animate-pop';
+                    });
+
+                    // จับคู่ครบทั้ง 10 คำ
+                    if (matchedCount === 10) {
+                        setTimeout(() => {
+                            playSoundEffect('win');
+                            addStars(2);
+                            if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                            document.getElementById('match-board').classList.add('hidden');
+                            document.getElementById('match-win-box').classList.remove('hidden');
+                        }, 400);
+                    }
+                } else {
+                    // จับคู่ผิด!
+                    playSoundEffect('wrong');
+                    [engEl, thaiEl].forEach(el => {
+                        el.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+                        el.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
+                        setTimeout(() => {
+                            el.classList.remove('border-rose-400', 'bg-rose-50', 'animate-shake');
+                        }, 450);
+                    });
+                }
+            }
+        }
+
+        // ==========================================
+        // 6.5 โหมดที่ 3: เกมสะกดคำ (เรียงตัวอักษร)
+        // ==========================================
+        function initSpellGame() {
+            const setWords = VERBS_DATA.slice(currentSetIndex * 10, (currentSetIndex + 1) * 10);
+            spellWords = shuffleArray(setWords);
+            currentSpellIdx = 0;
+            spellScore = 0;
+            isSpellChecking = false;
+
+            document.getElementById('spell-header').classList.remove('hidden');
+            document.getElementById('spell-body').classList.remove('hidden');
+            document.getElementById('spell-result').classList.add('hidden');
+
+            setupSpellQuestion();
+        }
+
+        function setupSpellQuestion() {
+            isSpellChecking = false;
+            const currentWord = spellWords[currentSpellIdx];
+            const target = currentWord.eng.toLowerCase();
+
+            document.getElementById('spell-q-num').textContent = currentSpellIdx + 1;
+            document.getElementById('spell-score').textContent = spellScore;
+            document.getElementById('spell-thai-prompt').textContent = currentWord.thai;
+
+            // สร้างชุดตัวอักษรที่สลับตำแหน่งแล้ว (ป้องกันไม่ให้เรียงถูกตั้งแต่ต้น)
+            let chars = target.split('').map((char, idx) => ({ id: idx, char, used: false }));
+            if (chars.length > 1) {
+                let attempts = 0;
+                do {
+                    chars = shuffleArray(chars);
+                    attempts++;
+                } while (chars.map(c => c.char).join('') === target && attempts < 10);
+            }
+
+            spellLetterPool = chars;
+            spellUserSlots = new Array(target.length).fill(null);
+
+            renderSpellUI();
+            setTimeout(() => speakWord(currentWord.eng, 0.95), 250);
+        }
+
+        function speakSpellWord(rate) {
+            const currentWord = spellWords[currentSpellIdx];
+            speakWord(currentWord.eng, rate);
+        }
+
+        function renderSpellUI(status = 'normal') {
+            const slotsContainer = document.getElementById('spell-answer-slots');
+            const poolContainer = document.getElementById('spell-letter-pool');
+            slotsContainer.innerHTML = '';
+            poolContainer.innerHTML = '';
+
+            // วาดช่องคำตอบด้านบน
+            spellUserSlots.forEach((poolId, slotIdx) => {
+                const slotBtn = document.createElement('button');
+                let slotStyle = 'w-11 h-12 sm:w-13 sm:h-14 rounded-2xl font-eng font-bold text-2xl sm:text-3xl flex items-center justify-center transition-all ';
+                
+                if (poolId !== null) {
+                    const item = spellLetterPool.find(p => p.id === poolId);
+                    if (status === 'correct') {
+                        slotStyle += 'bg-emerald-500 text-white border-2 border-emerald-600 shadow-md animate-pop';
+                    } else if (status === 'wrong') {
+                        slotStyle += 'bg-rose-500 text-white border-2 border-rose-600 animate-shake';
+                    } else {
+                        slotStyle += 'bg-amber-400 hover:bg-amber-500 text-white border-2 border-amber-500 btn-3d cursor-pointer';
+                    }
+                    slotBtn.textContent = item ? item.char : '';
+                    slotBtn.onclick = () => removeLetterFromSlot(slotIdx);
+                } else {
+                    slotStyle += 'bg-white border-2 border-slate-300 text-slate-300';
+                    slotBtn.textContent = '_';
+                    slotBtn.disabled = true;
+                }
+                slotsContainer.appendChild(slotBtn);
+            });
+
+            // วาดปุ่มตัวอักษรให้เลือกด้านล่าง
+            spellLetterPool.forEach(item => {
+                const btn = document.createElement('button');
+                if (item.used) {
+                    btn.className = 'w-11 h-12 sm:w-13 sm:h-14 rounded-2xl font-eng font-bold text-2xl sm:text-3xl bg-slate-100 text-slate-300 border-2 border-slate-200 cursor-default';
+                    btn.disabled = true;
+                } else {
+                    btn.className = 'w-11 h-12 sm:w-13 sm:h-14 rounded-2xl font-eng font-bold text-2xl sm:text-3xl bg-white hover:bg-amber-50 text-slate-800 border-2 border-amber-300 btn-3d cursor-pointer';
+                    btn.onclick = () => selectLetterForSlot(item.id);
+                }
+                btn.textContent = item.char;
+                poolContainer.appendChild(btn);
+            });
+        }
+
+        function selectLetterForSlot(poolId) {
+            if (isSpellChecking) return;
+            const emptyIdx = spellUserSlots.indexOf(null);
+            if (emptyIdx === -1) return;
+
+            playSoundEffect('click');
+            const poolItem = spellLetterPool.find(p => p.id === poolId);
+            if (poolItem) {
+                poolItem.used = true;
+                spellUserSlots[emptyIdx] = poolId;
+                renderSpellUI();
+
+                // หากวางตัวอักษรครบทุกช่องแล้ว ให้ตรวจคำตอบอัตโนมัติ
+                if (!spellUserSlots.includes(null)) {
+                    checkSpellAnswer();
+                }
+            }
+        }
+
+        function removeLetterFromSlot(slotIdx) {
+            if (isSpellChecking) return;
+            const poolId = spellUserSlots[slotIdx];
+            if (poolId === null) return;
+
+            playSoundEffect('click');
+            const poolItem = spellLetterPool.find(p => p.id === poolId);
+            if (poolItem) poolItem.used = false;
+            spellUserSlots[slotIdx] = null;
+            renderSpellUI();
+        }
+
+        function clearSpellAnswer() {
+            if (isSpellChecking) return;
+            playSoundEffect('click');
+            spellLetterPool.forEach(p => p.used = false);
+            spellUserSlots.fill(null);
+            renderSpellUI();
+        }
+
+        function useSpellHint() {
+            if (isSpellChecking) return;
+            const target = spellWords[currentSpellIdx].eng.toLowerCase();
+            
+            // หาช่องแรกที่ยังว่าง หรือช่องแรกที่ใส่ตัวอักษรผิด
+            let targetSlotIdx = -1;
+            for (let i = 0; i < target.length; i++) {
+                const poolId = spellUserSlots[i];
+                const currentChar = poolId !== null ? spellLetterPool.find(p => p.id === poolId)?.char : null;
+                if (currentChar !== target[i]) {
+                    targetSlotIdx = i;
+                    break;
+                }
+            }
+
+            if (targetSlotIdx === -1) return;
+
+            // หากช่องนั้นมีตัวอักษรผิดวางอยู่ ให้คืนกลับไปที่กองตัวอักษรก่อน
+            if (spellUserSlots[targetSlotIdx] !== null) {
+                const oldItem = spellLetterPool.find(p => p.id === spellUserSlots[targetSlotIdx]);
+                if (oldItem) oldItem.used = false;
+                spellUserSlots[targetSlotIdx] = null;
+            }
+
+            // หาตัวอักษรที่ถูกต้องจากกอง (หรือดึงจากช่องอื่นที่วางผิดตำแหน่ง)
+            const neededChar = target[targetSlotIdx];
+            let matchingPoolItem = spellLetterPool.find(p => !p.used && p.char === neededChar);
+
+            if (!matchingPoolItem) {
+                // กรณีตัวอักษรนั้นถูกนำไปวางผิดที่ในช่องอื่น ให้ดึงออกมา
+                for (let j = targetSlotIdx + 1; j < target.length; j++) {
+                    const pId = spellUserSlots[j];
+                    if (pId !== null) {
+                        const pItem = spellLetterPool.find(p => p.id === pId);
+                        if (pItem && pItem.char === neededChar) {
+                            spellUserSlots[j] = null;
+                            pItem.used = false;
+                            matchingPoolItem = pItem;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (matchingPoolItem) {
+                selectLetterForSlot(matchingPoolItem.id);
+            }
+        }
+
+        function checkSpellAnswer() {
+            isSpellChecking = true;
+            const currentWord = spellWords[currentSpellIdx];
+            const target = currentWord.eng.toLowerCase();
+            const userWord = spellUserSlots.map(id => spellLetterPool.find(p => p.id === id)?.char || '').join('');
+
+            if (userWord === target) {
+                // สะกดถูกต้อง!
+                playSoundEffect('correct');
+                spellScore++;
+                document.getElementById('spell-score').textContent = spellScore;
+                renderSpellUI('correct');
+                speakWord(currentWord.eng, 0.95);
+
+                setTimeout(() => {
+                    currentSpellIdx++;
+                    if (currentSpellIdx < 10) {
+                        setupSpellQuestion();
+                    } else {
+                        finishSpellGame();
+                    }
+                }, 1100);
+            } else {
+                // สะกดผิด! สั่นแจ้งเตือนแล้วคืนตัวอักษรให้ลองใหม่
+                playSoundEffect('wrong');
+                renderSpellUI('wrong');
+                setTimeout(() => {
+                    isSpellChecking = false;
+                    clearSpellAnswer();
+                }, 750);
+            }
+        }
+
+        function finishSpellGame() {
+            document.getElementById('spell-header').classList.add('hidden');
+            document.getElementById('spell-body').classList.add('hidden');
+            document.getElementById('spell-result').classList.remove('hidden');
+
+            document.getElementById('spell-final-score').textContent = spellScore;
+            playSoundEffect('win');
+            addStars(3);
+            if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 65, origin: { y: 0.6 } });
+        }
+
+        // ==========================================
+        // 7. โหมดที่ 4: แบบทดสอบท้าทาย (Quiz)
+        // ==========================================
+        function initQuiz() {
+            const setWords = VERBS_DATA.slice(currentSetIndex * 10, (currentSetIndex + 1) * 10);
+            quizQuestions = shuffleArray(setWords);
+            currentQuizIdx = 0;
+            quizScore = 0;
+            isQuizAnswering = false;
+
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            isQuizAnswering = false;
+            const currentWord = quizQuestions[currentQuizIdx];
+            
+            document.getElementById('quiz-q-num').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-score').textContent = quizScore;
+            document.getElementById('quiz-question-word').textContent = currentWord.eng;
+
+            // ออกเสียงคำศัพท์อัตโนมัติเมื่อขึ้นข้อใหม่
+            setTimeout(() => speakWord(currentWord.eng, 0.95), 200);
+
+            // สุ่มตัวเลือกหลอก 3 ข้อ จากคลังคำศัพท์ทั้งหมด 100 คำ (ไม่ให้ซ้ำคำแปลเดียวกัน)
+            const otherWords = shuffleArray(VERBS_DATA.filter(w => w.id !== currentWord.id && w.thai !== currentWord.thai));
+            const choices = shuffleArray([currentWord, otherWords[0], otherWords[1], otherWords[2]]);
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-400 hover:bg-purple-50 font-bold text-base sm:text-lg text-slate-700 btn-3d transition-all text-center';
+                btn.textContent = choice.thai;
+                btn.onclick = () => checkQuizAnswer(btn, choice.id === currentWord.id, currentWord);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function speakQuizWord() {
+            const currentWord = quizQuestions[currentQuizIdx];
+            speakWord(currentWord.eng, 0.9);
+        }
+
+        function checkQuizAnswer(selectedBtn, isCorrect, correctWord) {
+            if (isQuizAnswering) return;
+            isQuizAnswering = true;
+
+            const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+
+            if (isCorrect) {
+                playSoundEffect('correct');
+                quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+                selectedBtn.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-base sm:text-lg shadow-md animate-pop';
+            } else {
+                playSoundEffect('wrong');
+                selectedBtn.className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-500 text-white font-bold text-base sm:text-lg animate-shake';
+                // เฉลยข้อที่ถูกต้อง
+                allBtns.forEach(btn => {
+                    if (btn.textContent === correctWord.thai) {
+                        btn.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-800 font-bold text-base sm:text-lg';
+                    }
+                });
+            }
+
+            // ไปข้อถัดไปอัตโนมัติ
+            setTimeout(() => {
+                currentQuizIdx++;
+                if (currentQuizIdx < 10) {
+                    renderQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 1100);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('quiz-final-score').textContent = quizScore;
+            
+            // คำนวณดาวและข้อความให้กำลังใจ
+            let earnedStars = 1;
+            if (quizScore >= 8) {
+                earnedStars = 3;
+                document.getElementById('quiz-result-emoji').textContent = '🏆🌟🎉';
+                document.getElementById('quiz-feedback-text').textContent = `ยอดเยี่ยมมาก! ได้รับ +${earnedStars} ดาว หนูจำคำกริยาชุดนี้ได้แม่นสุดๆ เลย!`;
+                completedSets[currentSetIndex] = true;
+                localStorage.setItem('onet_verbs_completed', JSON.stringify(completedSets));
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+            } else if (quizScore >= 5) {
+                earnedStars = 2;
+                document.getElementById('quiz-result-emoji').textContent = '👏😊⭐';
+                document.getElementById('quiz-feedback-text').textContent = `เก่งมากจ้า! ได้รับ +${earnedStars} ดาว ลองฝึกอีกนิดจะได้เต็ม 10 แน่นอน!`;
+            } else {
+                earnedStars = 1;
+                document.getElementById('quiz-result-emoji').textContent = '💪📚✨';
+                document.getElementById('quiz-feedback-text').textContent = `พยายามได้ดีมาก! ได้รับ +${earnedStars} ดาว ลองกลับไปทบทวนที่การ์ดคำศัพท์แล้วมาสู้ใหม่นะ!`;
+            }
+
+            playSoundEffect('win');
+            addStars(earnedStars);
+
+            // ซ่อนปุ่มไปชุดถัดไปหากอยู่ชุดที่ 10 แล้ว
+            document.getElementById('quiz-next-set-btn').style.display = (currentSetIndex === 9) ? 'none' : 'inline-block';
+        }
+
+        // ==========================================
+        // 8. หน้าต่างดูคำศัพท์ทั้งหมด 100 คำ (Modal)
+        // ==========================================
+        function openAllWordsModal() {
+            playSoundEffect('click');
+            document.getElementById('all-words-modal').classList.remove('hidden');
+            document.getElementById('search-word-input').value = '';
+            renderAllWordsList(VERBS_DATA);
+        }
+
+        function closeAllWordsModal() {
+            playSoundEffect('click');
+            document.getElementById('all-words-modal').classList.add('hidden');
+        }
+
+        function filterAllWords() {
+            const query = document.getElementById('search-word-input').value.toLowerCase().trim();
+            const filtered = VERBS_DATA.filter(w => 
+                w.eng.toLowerCase().includes(query) || 
+                w.thai.includes(query) || 
+                w.phonetic.includes(query) ||
+                String(w.id) === query
+            );
+            renderAllWordsList(filtered);
+        }
+
+        function renderAllWordsList(list) {
+            const container = document.getElementById('all-words-container');
+            container.innerHTML = '';
+            list.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'flex items-center justify-between bg-slate-50 hover:bg-sky-50 border border-slate-200 rounded-2xl p-3 cursor-pointer transition';
+                card.onclick = () => speakWord(w.eng, 0.95);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-sky-600 bg-sky-100 px-2 py-0.5 rounded-full">#${w.id}</span>
+                            <span class="font-eng font-bold text-lg text-slate-800">${w.eng}</span>
+                            <span class="text-xs text-slate-500">(${w.phonetic})</span>
+                        </div>
+                        <div class="text-sm text-slate-700 font-medium mt-0.5">${w.thai}</div>
+                    </div>
+                    <span class="text-lg">🔊</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.onload = function() {
+            renderHomeSets();
+        };
+    </script>
+</body>
+</html>
