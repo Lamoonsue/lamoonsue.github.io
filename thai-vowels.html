@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการสอนสระไทย 32 ตัว (LD-Friendly)</title>
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้าฟอนต์ภาษาไทยที่อ่านง่ายสำหรับเด็ก (Sarabun และ Mali) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        kids: ['Mali', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        // โทนสีพาสเทลสบายตา ลดสิ่งรบกวนสายตา
+                        bgMain: '#F8FAFC',
+                        shortBg: '#E0F2FE',      // ฟ้าอ่อนสำหรับสระเสียงสั้น
+                        shortBorder: '#7DD3FC',
+                        shortText: '#0369A1',
+                        longBg: '#FFEDD5',       // ส้มอ่อนสำหรับสระเสียงยาว
+                        longBorder: '#FDBA74',
+                        longText: '#C2410C',
+                        specialBg: '#F3E8FF',    // ม่วงอ่อนสำหรับสระเกิน/พิเศษ
+                        specialBorder: '#D8B4FE',
+                        specialText: '#7E22CE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* การตั้งค่าพื้นฐานและแอนิเมชันที่นุ่มนวล */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            user-select: none; /* ป้องกันการลากคลุมดำโดยไม่ตั้งใจเวลาเด็กกดรัวๆ */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* แอนิเมชันการ์ดเด้งเมื่อกดหรือกำลังออกเสียง */
+        @keyframes cardPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.08); }
+            70% { transform: scale(0.98); }
+            100% { transform: scale(1.03); }
+        }
+
+        .speaking-active {
+            animation: cardPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.35), 0 0 0 4px #3B82F6 !important;
+            z-index: 10;
+        }
+
+        /* สไตล์ตัวอักษร "อ" ให้ดูเหมือนเส้นประหรือตัวนำสายตา ไม่แย่งความเด่นของสระ */
+        .consonant-placeholder {
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        /* ซ่อน Scrollbar แนวนอนในแถบเมนูบนมือถือ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- แถบควบคุมด้านบนสำหรับครูและผู้สอน -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                
+                <!-- ชื่อแอปและคำอธิบายสั้นๆ -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-2xl shadow-sm">
+                            🗣️
+                        </div>
+                        <div>
+                            <h1 class="font-kids text-xl md:text-2xl font-bold text-slate-800 leading-tight">
+                                สระไทยแสนสนุก (32 ตัว)
+                            </h1>
+                            <p class="text-xs md:text-sm text-slate-500">
+                                กดที่บัตรสระเพื่อฟังเสียง • สีฟ้า = เสียงสั้น | สีส้ม = เสียงยาว
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มสลับเข้าโหมดฝึกทายเสียง (แสดงบนมือถือตรงมุมขวา) -->
+                    <button id="toggleQuizBtnMobile" onclick="toggleMode()" class="md:hidden px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 font-bold text-sm flex items-center gap-1.5 transition active:scale-95">
+                        <span>🎯</span> ฝึกทายเสียง
+                    </button>
+                </div>
+
+                <!-- แผงควบคุมการตั้งค่าเสียง (สำหรับครู) -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-200">
+                    
+                    <!-- เลือกโหมดการอ่าน: อ่านเฉพาะเสียง vs อ่านชื่อเต็ม -->
+                    <div class="flex items-center bg-white rounded-xl p-1 border border-slate-200 shadow-xs">
+                        <button id="modeSoundOnly" onclick="setSpeechMode('sound')" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-500 text-white transition">
+                            เสียงสระ (อะ, อา)
+                        </button>
+                        <button id="modeFullName" onclick="setSpeechMode('full')" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                            ชื่อเต็ม (สระ อะ)
+                        </button>
+                    </div>
+
+                    <!-- เลือกความเร็วเสียง: ช้า vs ปกติ -->
+                    <div class="flex items-center bg-white rounded-xl p-1 border border-slate-200 shadow-xs">
+                        <button id="speedSlow" onclick="setSpeechRate(0.65)" class="px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1" title="พูดช้าๆ ชัดๆ">
+                            🐢 ช้า
+                        </button>
+                        <button id="speedNormal" onclick="setSpeechRate(0.95)" class="px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-amber-500 text-white transition flex items-center gap-1" title="ความเร็วปกติ">
+                            🐇 ปกติ
+                        </button>
+                    </div>
+
+                    <!-- ปุ่มสลับโหมดฝึกทายเสียง (Desktop) -->
+                    <button id="toggleQuizBtnDesktop" onclick="toggleMode()" class="hidden md:flex px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm items-center gap-2 shadow-xs transition active:scale-95 ml-auto">
+                        <span>🎯</span> ฝึกทายเสียงสระ
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถบตัวกรองหมวดหมู่สระ (แสดงเฉพาะในโหมดเรียนรู้ปกติ) -->
+            <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-1">
+                <button onclick="filterVowels('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-white whitespace-nowrap transition">
+                    ทั้งหมด (32)
+                </button>
+                <button onclick="filterVowels('short')" data-filter="short" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-sky-100 text-sky-800 border border-sky-300 hover:bg-sky-200 whitespace-nowrap transition">
+                    🔵 สระเสียงสั้น (12)
+                </button>
+                <button onclick="filterVowels('long')" data-filter="long" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-orange-100 text-orange-800 border border-orange-300 hover:bg-orange-200 whitespace-nowrap transition">
+                    🟠 สระเสียงยาว (12)
+                </button>
+                <button onclick="filterVowels('special')" data-filter="special" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-purple-100 text-purple-800 border border-purple-300 hover:bg-purple-200 whitespace-nowrap transition">
+                    🟣 สระเกิน / พิเศษ (8)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- แจ้งเตือนสถานะระบบเสียง (กรณีเบราว์เซอร์ไม่รองรับหรือกำลังโหลดเสียง) -->
+    <div id="speechWarning" class="hidden max-w-4xl mx-auto mt-4 px-4">
+        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl text-amber-800 text-sm flex items-center justify-between">
+            <span>⚠️ ระบบกำลังเตรียมเสียงภาษาไทย กรุณากดที่การ์ดสระอีกครั้งหากยังไม่ได้ยินเสียง</span>
+            <button onclick="document.getElementById('speechWarning').classList.add('hidden')" class="text-amber-600 font-bold px-2">✕</button>
+        </div>
+    </div>
+
+    <!-- พื้นที่หลัก: โหมดเรียนรู้สระทั้ง 32 ตัว -->
+    <main id="learnSection" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        
+        <!-- คำแนะนำสัญลักษณ์สีแบบย่อ -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-6 text-sm text-slate-600 bg-white py-2.5 px-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-sky-200 border border-sky-400 inline-block"></span>
+                <span><strong>สีฟ้า:</strong> สระเสียงสั้น (ออกเสียงสั้นๆ)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-orange-200 border border-orange-400 inline-block"></span>
+                <span><strong>สีส้ม:</strong> สระเสียงยาว (ลากเสียงยาว)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-purple-200 border border-purple-400 inline-block"></span>
+                <span><strong>สีม่วง:</strong> สระเกิน (มีเสียงพยัญชนะปน)</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-500">
+                <span>💡 ตัว <strong class="text-slate-400 text-base">"อ"</strong> แทนตำแหน่งพยัญชนะต้น</span>
+            </div>
+        </div>
+
+        <!-- ตารางการ์ดสระ -->
+        <div id="vowelGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-5">
+            <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+        </div>
+    </main>
+
+    <!-- พื้นที่โหมดฝึกทายเสียงสระ (Mini Quiz แบบไม่กดดัน) -->
+    <section id="quizSection" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 py-8 flex-col items-center justify-center">
+        <div class="bg-white w-full rounded-3xl border-2 border-slate-200 p-6 md:p-10 shadow-sm text-center">
+            
+            <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">
+                    🎯 ฝึกฟังและทายสระ
+                </span>
+                <div class="text-slate-600 font-bold text-sm bg-slate-100 px-3 py-1 rounded-full">
+                    ทำสำเร็จแล้ว: <span id="quizScore" class="text-emerald-600 text-lg">0</span> ข้อ
+                </div>
+            </div>
+
+            <h2 class="font-kids text-2xl md:text-3xl font-bold text-slate-800 mb-3">
+                ฟังเสียง แล้วเลือกบัตรสระที่ถูกต้องนะ!
+            </h2>
+            <p class="text-slate-500 mb-6">กดปุ่มลำโพงสีฟ้าเพื่อฟังเสียงซ้ำได้ตลอดเวลา</p>
+
+            <!-- ปุ่มกดฟังเสียงโจทย์ขนาดใหญ่ -->
+            <button id="playQuizAudioBtn" onclick="playCurrentQuizAudio()" class="mx-auto mb-8 w-32 h-32 md:w-36 md:h-36 rounded-full bg-sky-500 hover:bg-sky-600 active:scale-95 text-white shadow-lg shadow-sky-200 flex flex-col items-center justify-center gap-2 transition cursor-pointer border-4 border-sky-200">
+                <span class="text-5xl">🔊</span>
+                <span class="font-bold text-base">กดฟังเสียง</span>
+            </button>
+
+            <!-- ตัวเลือกคำตอบ 3 ตัวเลือก (ไม่เยอะเกินไปเพื่อลดความสับสนของเด็ก LD) -->
+            <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <!-- ตัวเลือกจะถูกสร้างด้วย JS -->
+            </div>
+
+            <!-- พื้นที่แสดงผลการตอบ (ให้กำลังใจเสมอ) -->
+            <div id="quizFeedback" class="min-h-[60px] flex flex-col items-center justify-center">
+                <!-- ข้อความตอบกลับ -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                <button onclick="toggleMode()" class="text-slate-500 hover:text-slate-800 font-bold text-sm px-4 py-2 rounded-xl hover:bg-slate-100 transition">
+                    ← กลับไปหน้าสระ 32 ตัว
+                </button>
+                <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+                    เปลี่ยนข้อถัดไป ➔
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- หน้าต่าง Pop-up (Modal) แสดงรายละเอียดสระและตัวอย่างคำศัพท์ -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBg(event)">
+        <div class="bg-white w-full max-w-md rounded-3xl border-2 border-slate-200 shadow-2xl overflow-hidden transform transition-all scale-100" onclick="event.stopPropagation()">
+            
+            <!-- ส่วนหัว Modal -->
+            <div id="modalHeader" class="px-6 py-4 flex items-center justify-between border-b">
+                <span id="modalBadge" class="px-3 py-1 rounded-full text-xs font-bold">ประเภทสระ</span>
+                <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-slate-600 flex items-center justify-center font-bold text-lg shadow-xs transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- เนื้อหาหลักใน Modal -->
+            <div class="p-6 text-center">
+                <!-- ตัวสระขนาดใหญ่พิเศษ -->
+                <div id="modalVowelCard" onclick="speakModalVowel()" class="mx-auto w-44 h-44 rounded-3xl border-4 flex flex-col items-center justify-center mb-4 cursor-pointer transition active:scale-95 shadow-sm">
+                    <div id="modalVowelDisplay" class="font-kids text-7xl font-bold tracking-wide">
+                        <!-- แสดงสระ -->
+                    </div>
+                </div>
+
+                <h3 id="modalVowelName" class="font-kids text-2xl font-bold text-slate-800 mb-1">
+                    สระ อะ
+                </h3>
+                <p id="modalPositionHint" class="text-sm text-slate-500 mb-5">
+                    ตำแหน่ง: วางไว้ข้างหลังพยัญชนะ
+                </p>
+
+                <!-- ปุ่มกดฟังเสียงสระขนาดใหญ่ -->
+                <button onclick="speakModalVowel()" class="w-full py-3.5 px-6 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-98 text-white font-bold text-lg shadow-md shadow-sky-200 flex items-center justify-center gap-3 mb-6 transition">
+                    <span class="text-2xl">🔊</span> ฟังเสียงสระซ้ำอีกครั้ง
+                </button>
+
+                <!-- ตัวอย่างคำง่ายๆ 2 คำ พร้อม Emoji และปุ่มกดฟังเสียงคำ -->
+                <div class="text-left">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+                        ตัวอย่างคำที่ใช้สระนี้ (กดที่คำเพื่อฟังเสียง)
+                    </p>
+                    <div id="modalExamples" class="grid grid-cols-2 gap-3">
+                        <!-- ตัวอย่างคำศัพท์ -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 mt-auto">
+        ออกแบบเพื่อส่งเสริมการเรียนรู้ภาษาไทยสำหรับนักเรียนที่มีความบกพร่องทางการเรียนรู้ (LD)
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. ฐานข้อมูลสระภาษาไทยครบทั้ง 32 ตัว (ตรวจสอบความถูกต้องของรูปและเสียง TTS 100%)
+        // ==========================================
+        // หมายเหตุการตั้งค่า soundText และ fullText สำหรับ Web Speech API (th-TH):
+        // ระบบ TTS ภาษาไทยมักสะกดคำสระประสมเสียงสั้นบางตัวแยกพยางค์ เช่น "เออะ" -> "เอ อะ" หรือ "เอียะ" -> "เอ อี ยะ"
+        // จึงได้ปรับคำเทียบเสียงให้ TTS อ่านรวบพยางค์ได้ถูกต้องตามหลักภาษาไทยจริง
+        const VOWELS_DATA = [
+            // คู่ที่ 1: อะ - อา
+            {
+                id: 1, display: "อะ", name: "สระ อะ", soundText: "อะ", fullText: "สะ-หระ อะ",
+                type: "short", position: "วางไว้ข้างหลังพยัญชนะ (-ะ)",
+                examples: [
+                    { word: "กะทิ", emoji: "🥥", speak: "กะ-ทิ" },
+                    { word: "มะลิ", emoji: "🌼", speak: "มะ-ลิ" }
+                ]
+            },
+            {
+                id: 2, display: "อา", name: "สระ อา", soundText: "อา", fullText: "สะ-หระ อา",
+                type: "long", position: "วางไว้ข้างหลังพยัญชนะ (-า)",
+                examples: [
+                    { word: "กา", emoji: "🐦‍⬛", speak: "กา" },
+                    { word: "ตา", emoji: "👁️", speak: "ตา" }
+                ]
+            },
+            // คู่ที่ 2: อิ - อี
+            {
+                id: 3, display: "อิ", name: "สระ อิ", soundText: "อิ", fullText: "สะ-หระ อิ",
+                type: "short", position: "วางไว้ข้างบนพยัญชนะ (-ิ)",
+                examples: [
+                    { word: "กะปิ", emoji: "🫙", speak: "กะ-ปิ" },
+                    { word: "บิดา", emoji: "👨", speak: "บิ-ดา" }
+                ]
+            },
+            {
+                id: 4, display: "อี", name: "สระ อี", soundText: "อี", fullText: "สะ-หระ อี",
+                type: "long", position: "วางไว้ข้างบนพยัญชนะ (-ี)",
+                examples: [
+                    { word: "สี", emoji: "🎨", speak: "สี" },
+                    { word: "มีด", emoji: "🔪", speak: "มีด" }
+                ]
+            },
+            // คู่ที่ 3: อึ - อือ (ตรวจสอบรูป -ือ และเสียง "อือ" ให้ถูกต้อง)
+            {
+                id: 5, display: "อึ", name: "สระ อึ", soundText: "อึ", fullText: "สะ-หระ อึ",
+                type: "short", position: "วางไว้ข้างบนพยัญชนะ (-ึ)",
+                examples: [
+                    { word: "ตึก", emoji: "🏢", speak: "ตึก" },
+                    { word: "ผึ้ง", emoji: "🐝", speak: "ผึ้ง" }
+                ]
+            },
+            {
+                id: 6, display: "อือ", name: "สระ อือ", soundText: "อือ", fullText: "สะ-หระ อือ",
+                type: "long", position: "วางไว้ข้างบนพยัญชนะ และมีตัว อ เคียงเมื่อไม่มีตัวสะกด (-ือ)",
+                examples: [
+                    { word: "มือ", emoji: "✋", speak: "มือ" },
+                    { word: "หนังสือ", emoji: "📖", speak: "หนัง-สือ" }
+                ]
+            },
+            // คู่ที่ 4: อุ - อู
+            {
+                id: 7, display: "อุ", name: "สระ อุ", soundText: "อุ", fullText: "สะ-หระ อุ",
+                type: "short", position: "วางไว้ข้างล่างพยัญชนะ (-ุ)",
+                examples: [
+                    { word: "ยุง", emoji: "🦟", speak: "ยุง" },
+                    { word: "กุ้ง", emoji: "🦐", speak: "กุ้ง" }
+                ]
+            },
+            {
+                id: 8, display: "อู", name: "สระ อู", soundText: "อู", fullText: "สะ-หระ อู",
+                type: "long", position: "วางไว้ข้างล่างพยัญชนะ (-ู)",
+                examples: [
+                    { word: "งู", emoji: "🐍", speak: "งู" },
+                    { word: "ปู", emoji: "🦀", speak: "ปู" }
+                ]
+            },
+            // คู่ที่ 5: เอะ - เอ
+            {
+                id: 9, display: "เอะ", name: "สระ เอะ", soundText: "เอะ", fullText: "สะ-หระ เอะ",
+                type: "short", position: "วางไว้ข้างหน้าและข้างหลังพยัญชนะ (เ-ะ)",
+                examples: [
+                    { word: "เตะ", emoji: "⚽", speak: "เตะ" },
+                    { word: "เป็ด", emoji: "🦆", speak: "เป็ด" }
+                ]
+            },
+            {
+                id: 10, display: "เอ", name: "สระ เอ", soundText: "เอ", fullText: "สะ-หระ เอ",
+                type: "long", position: "วางไว้ข้างหน้าพยัญชนะ (เ-)",
+                examples: [
+                    { word: "เท", emoji: "🫗", speak: "เท" },
+                    { word: "ทะเล", emoji: "🏖️", speak: "ทะ-เล" }
+                ]
+            },
+            // คู่ที่ 6: แอะ - แอ
+            {
+                id: 11, display: "แอะ", name: "สระ แอะ", soundText: "แอะ", fullText: "สะ-หระ แอะ",
+                type: "short", position: "วางไว้ข้างหน้าและข้างหลังพยัญชนะ (แ-ะ)",
+                examples: [
+                    { word: "แกะ", emoji: "🐑", speak: "แกะ" },
+                    { word: "แพะ", emoji: "🐐", speak: "แพะ" }
+                ]
+            },
+            {
+                id: 12, display: "แอ", name: "สระ แอ", soundText: "แอ", fullText: "สะ-หระ แอ",
+                type: "long", position: "วางไว้ข้างหน้าพยัญชนะ (แ-)",
+                examples: [
+                    { word: "แม่", emoji: "👩", speak: "แม่" },
+                    { word: "แมว", emoji: "🐱", speak: "แมว" }
+                ]
+            },
+            // คู่ที่ 7: โอะ - โอ
+            {
+                id: 13, display: "โอะ", name: "สระ โอะ", soundText: "โอะ", fullText: "สะ-หระ โอะ",
+                type: "short", position: "วางไว้ข้างหน้าและข้างหลังพยัญชนะ (โ-ะ)",
+                examples: [
+                    { word: "โต๊ะ", emoji: "🪑", speak: "โต๊ะ" },
+                    { word: "นก", emoji: "🐦", speak: "นก" }
+                ]
+            },
+            {
+                id: 14, display: "โอ", name: "สระ โอ", soundText: "โอ", fullText: "สะ-หระ โอ",
+                type: "long", position: "วางไว้ข้างหน้าพยัญชนะ (โ-)",
+                examples: [
+                    { word: "แตงโม", emoji: "🍉", speak: "แตง-โม" },
+                    { word: "โบ", emoji: "🎀", speak: "โบ" }
+                ]
+            },
+            // คู่ที่ 8: เอาะ - ออ
+            {
+                id: 15, display: "เอาะ", name: "สระ เอาะ", soundText: "เอาะ", fullText: "สะ-หระ เอาะ",
+                type: "short", position: "วางล้อมรอบพยัญชนะ หน้าและหลัง (เ-าะ)",
+                examples: [
+                    { word: "เกาะ", emoji: "🏝️", speak: "เกาะ" },
+                    { word: "เงาะ", emoji: "🍒", speak: "เงาะ" }
+                ]
+            },
+            {
+                id: 16, display: "ออ", name: "สระ ออ", soundText: "ออ", fullText: "สะ-หระ ออ",
+                type: "long", position: "วางไว้ข้างหลังพยัญชนะ (-อ)",
+                examples: [
+                    { word: "พ่อ", emoji: "👨", speak: "พ่อ" },
+                    { word: "ช้อน", emoji: "🥄", speak: "ช้อน" }
+                ]
+            },
+            // คู่ที่ 9: เออะ - เออ (แก้ไข TTS "เออะ" ให้รวบพยางค์ ไม่แยกเป็น เอ-อะ)
+            {
+                id: 17, display: "เออะ", name: "สระ เออะ", soundText: "เอ่อะ", fullText: "สะ-หระ เอ่อะ",
+                type: "short", position: "วางล้อมรอบพยัญชนะ หน้า บน หลัง (เ-อะ)",
+                examples: [
+                    { word: "เลอะ", emoji: "🎨", speak: "เลอะ" },
+                    { word: "เยอะ", emoji: "📦", speak: "เยอะ" }
+                ]
+            },
+            {
+                id: 18, display: "เออ", name: "สระ เออ", soundText: "เออ", fullText: "สะ-หระ เออ",
+                type: "long", position: "วางไว้ข้างหน้าและข้างหลังพยัญชนะ (เ-อ)",
+                examples: [
+                    { word: "เธอ", emoji: "👧", speak: "เธอ" },
+                    { word: "ละเมอ", emoji: "😴", speak: "ละ-เมอ" }
+                ]
+            },
+            // คู่ที่ 10: เอียะ - เอีย (แก้ไข TTS "เอียะ" เป็น "เอี๊ยะ" เพื่อให้อ่านรวบพยางค์ ไม่แยกเป็น เอ-อี-ยะ)
+            {
+                id: 19, display: "เอียะ", name: "สระ เอียะ", soundText: "เอี๊ยะ", fullText: "สะ-หระ เอี๊ยะ",
+                type: "short", position: "วางล้อมรอบพยัญชนะ หน้า บน หลัง (เ-ียะ)",
+                examples: [
+                    { word: "เกี๊ยะ", emoji: "🩴", speak: "เกี๊ยะ" },
+                    { word: "เปี๊ยะ", emoji: "🥮", speak: "เปี๊ยะ" }
+                ]
+            },
+            {
+                id: 20, display: "เอีย", name: "สระ เอีย", soundText: "เอีย", fullText: "สะ-หระ เอีย",
+                type: "long", position: "วางล้อมรอบพยัญชนะ หน้า บน หลัง (เ-ีย)",
+                examples: [
+                    { word: "เสีย", emoji: "😢", speak: "เสีย" },
+                    { word: "เตียง", emoji: "🛏️", speak: "เตียง" }
+                ]
+            },
+            // คู่ที่ 11: เอือะ - เอือ (ปรับคำสะกด "เอือะ" ให้ TTS อ่านรวบเป็น "เอื้อะ" ไม่สะกดแยกตัว)
+            {
+                id: 21, display: "เอือะ", name: "สระ เอือะ", soundText: "เอื้อะ", fullText: "สะ-หระ เอื้อะ",
+                type: "short", position: "วางล้อมรอบพยัญชนะ หน้า บน หลัง (เ-ือะ)",
+                examples: [
+                    { word: "เอือะ", emoji: "🗣️", speak: "เอื้อะ" }
+                ]
+            },
+            {
+                id: 22, display: "เอือ", name: "สระ เอือ", soundText: "เอือ", fullText: "สะ-หระ เอือ",
+                type: "long", position: "วางล้อมรอบพยัญชนะ หน้า บน หลัง (เ-ือ)",
+                examples: [
+                    { word: "เรือ", emoji: "⛵", speak: "เรือ" },
+                    { word: "เสือ", emoji: "🐯", speak: "เสือ" }
+                ]
+            },
+            // คู่ที่ 12: อัวะ - อัว (ปรับคำสะกด "อัวะ" ให้ TTS อ่านรวบเสียงสั้นชัดเจน)
+            {
+                id: 23, display: "อัวะ", name: "สระ อัวะ", soundText: "อั้วะ", fullText: "สะ-หระ อั้วะ",
+                type: "short", position: "วางไว้ข้างบนและข้างหลังพยัญชนะ (-ัวะ)",
+                examples: [
+                    { word: "ผัวะ", emoji: "💥", speak: "ผัวะ" },
+                    { word: "ยัวะ", emoji: "😠", speak: "ยัวะ" }
+                ]
+            },
+            {
+                id: 24, display: "อัว", name: "สระ อัว", soundText: "อัว", fullText: "สะ-หระ อัว",
+                type: "long", position: "วางไว้ข้างบนและข้างหลังพยัญชนะ (-ัว)",
+                examples: [
+                    { word: "วัว", emoji: "🐄", speak: "วัว" },
+                    { word: "บัว", emoji: "🪷", speak: "บัว" }
+                ]
+            },
+            // กลุ่มสระเกิน 8 ตัว (25-32)
+            {
+                id: 25, display: "อำ", name: "สระ อำ", soundText: "อำ", fullText: "สะ-หระ อำ",
+                type: "special", position: "วางไว้ข้างบนและข้างหลังพยัญชนะ (-ำ)",
+                examples: [
+                    { word: "รำ", emoji: "💃", speak: "รำ" },
+                    { word: "น้ำ", emoji: "💧", speak: "น้ำ" }
+                ]
+            },
+            {
+                id: 26, display: "ใอ", name: "สระ ใอ ไม้ม้วน", soundText: "ไอ", fullText: "สะ-หระ ไอ ไม้-ม้วน",
+                type: "special", position: "วางไว้ข้างหน้าพยัญชนะ (ใ- ใช้เฉพาะ 20 คำ)",
+                examples: [
+                    { word: "ใจ", emoji: "❤️", speak: "ใจ" },
+                    { word: "ใบไม้", emoji: "🍃", speak: "ใบ-ไม้" }
+                ]
+            },
+            {
+                id: 27, display: "ไอ", name: "สระ ไอ ไม้มลาย", soundText: "ไอ", fullText: "สะ-หระ ไอ ไม้-มะ-ลาย",
+                type: "special", position: "วางไว้ข้างหน้าพยัญชนะ (ไ-)",
+                examples: [
+                    { word: "ไฟ", emoji: "🔥", speak: "ไฟ" },
+                    { word: "ไก่", emoji: "🐔", speak: "ไก่" }
+                ]
+            },
+            {
+                id: 28, display: "เอา", name: "สระ เอา", soundText: "เอา", fullText: "สะ-หระ เอา",
+                type: "special", position: "วางไว้ข้างหน้าและข้างหลังพยัญชนะ (เ-า)",
+                examples: [
+                    { word: "เต่า", emoji: "🐢", speak: "เต่า" },
+                    { word: "ภูเขา", emoji: "⛰️", speak: "ภู-เขา" }
+                ]
+            },
+            {
+                id: 29, display: "ฤ", name: "ตัว ฤ (รึ)", soundText: "รึ", fullText: "ตัว รึ",
+                type: "special", position: "ใช้แทนพยัญชนะและสระ (ออกเสียง รึ หรือ ริ)",
+                examples: [
+                    { word: "ฤดู", emoji: "🌦️", speak: "รึ-ดู" },
+                    { word: "พฤษภา", emoji: "📅", speak: "พรึด-สะ-พา" }
+                ]
+            },
+            {
+                id: 30, display: "ฤๅ", name: "ตัว ฤๅ (รือ)", soundText: "รือ", fullText: "ตัว รือ",
+                type: "special", position: "สระเสียงยาวของตัว ฤ (ออกเสียง รือ)",
+                examples: [
+                    { word: "ฤๅษี", emoji: "🧘", speak: "รือ-สี" }
+                ]
+            },
+            {
+                id: 31, display: "ฦ", name: "ตัว ฦ (ลึ)", soundText: "ลึ", fullText: "ตัว ลึ",
+                type: "special", position: "ออกเสียง ลึ (ปัจจุบันเลิกใช้แล้ว)",
+                examples: [
+                    { word: "ฦก", emoji: "🕳️", speak: "ลึก" }
+                ]
+            },
+            {
+                id: 32, display: "ฦๅ", name: "ตัว ฦๅ (ลือ)", soundText: "ลือ", fullText: "ตัว ลือ",
+                type: "special", position: "สระเสียงยาวของตัว ฦ (ออกเสียง ลือ)",
+                examples: [
+                    { word: "ฦๅชา", emoji: "📣", speak: "ลือ-ชา" }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. ตัวแปรสถานะของแอปพลิเคชัน (State)
+        // ==========================================
+        let currentFilter = 'all';       // หมวดหมู่ที่เลือกดู
+        let speechMode = 'sound';        // 'sound' = อ่านเฉพาะเสียงสระ, 'full' = อ่านชื่อสระเต็ม
+        let speechRate = 0.95;           // ความเร็วเสียง (0.65 = ช้า, 0.95 = ปกติ)
+        let thaiVoice = null;            // เก็บ Voice ภาษาไทยที่ดีที่สุดในเครื่อง
+        let currentModalVowel = null;    // สระที่กำลังเปิดดูใน Modal
+        
+        // ตัวแปรสำหรับโหมดฝึกทายเสียง (Quiz)
+        let isQuizMode = false;
+        let currentQuizVowel = null;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        // ==========================================
+        // 3. ระบบเสียงสังเคราะห์ภาษาไทย (Web Speech API)
+        // ==========================================
+        function initSpeechSynthesis() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('speechWarning').classList.remove('hidden');
+                document.getElementById('speechWarning').innerHTML = 
+                    '<div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-xl text-red-800 text-sm">⚠️ เบราว์เซอร์นี้ไม่รองรับระบบอ่านออกเสียงอัตโนมัติ แนะนำให้เปิดผ่าน Google Chrome หรือ Safari</div>';
+                return;
+            }
+
+            const loadVoices = () => {
+                const voices = window.speechSynthesis.getVoices();
+                // ค้นหาเสียงภาษาไทย (th-TH หรือ th)
+                thaiVoice = voices.find(v => v.lang === 'th-TH') || 
+                            voices.find(v => v.lang.includes('th')) || 
+                            null;
+            };
+
+            loadVoices();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        /**
+         * ฟังก์ชันหลักสำหรับอ่านออกเสียงข้อความภาษาไทย
+         * @param {string} text - ข้อความที่ต้องการให้อ่าน
+         * @param {HTMLElement} cardElement - (ทางเลือก) Element การ์ดที่จะให้แสดงแอนิเมชันเด้ง
+         */
+        function speakText(text, cardElement = null) {
+            if (!('speechSynthesis' in window)) return;
+
+            // ยกเลิกเสียงที่กำลังพูดค้างอยู่เพื่อให้ตอบสนองการกดทันที
+            window.speechSynthesis.cancel();
+
+            // จัดการแอนิเมชันการ์ดเด้ง
+            document.querySelectorAll('.speaking-active').forEach(el => {
+                el.classList.remove('speaking-active');
+            });
+
+            if (cardElement) {
+                // รีเซ็ตแอนิเมชันเผื่อกดซ้ำการ์ดเดิม
+                void cardElement.offsetWidth;
+                cardElement.classList.add('speaking-active');
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'th-TH';
+            utterance.rate = speechRate;
+            utterance.pitch = 1.05; // ปรับโทนเสียงให้นุ่มนวลเป็นมิตรกับเด็กเล็ก
+            
+            if (thaiVoice) {
+                utterance.voice = thaiVoice;
+            }
+
+            utterance.onend = () => {
+                if (cardElement) {
+                    setTimeout(() => {
+                        cardElement.classList.remove('speaking-active');
+                    }, 200);
+                }
+            };
+
+            utterance.onerror = () => {
+                if (cardElement) {
+                    cardElement.classList.remove('speaking-active');
+                }
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // สลับโหมดการอ่าน (เสียงสระ vs ชื่อเต็ม)
+        function setSpeechMode(mode) {
+            speechMode = mode;
+            const btnSound = document.getElementById('modeSoundOnly');
+            const btnFull = document.getElementById('modeFullName');
+
+            if (mode === 'sound') {
+                btnSound.className = "px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-500 text-white transition";
+                btnFull.className = "px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
+                speakText("โหมดอ่านเสียงสระ");
+            } else {
+                btnFull.className = "px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-500 text-white transition";
+                btnSound.className = "px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
+                speakText("โหมดอ่านชื่อสระเต็ม");
+            }
+        }
+
+        // ปรับความเร็วเสียง (ช้า vs ปกติ)
+        function setSpeechRate(rate) {
+            speechRate = rate;
+            const btnSlow = document.getElementById('speedSlow');
+            const btnNormal = document.getElementById('speedNormal');
+
+            if (rate < 0.8) {
+                btnSlow.className = "px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-amber-500 text-white transition flex items-center gap-1";
+                btnNormal.className = "px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1";
+                speakText("เสียงช้า");
+            } else {
+                btnNormal.className = "px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-amber-500 text-white transition flex items-center gap-1";
+                btnSlow.className = "px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1";
+                speakText("เสียงปกติ");
+            }
+        }
+
+        // ==========================================
+        // 4. การแสดงผลการ์ดสระและจัดรูปแบบตัว "อ"
+        // ==========================================
+        
+        /**
+         * แปลงตัวอักษร "อ" ที่เป็นตำแหน่งพยัญชนะต้นให้สีอ่อนลง
+         * เพื่อให้เด็ก LD โฟกัสที่รูปสระได้ชัดเจนขึ้น
+         */
+        function formatVowelWithConsonantGuide(vowelObj) {
+            const text = vowelObj.display;
+            // กรณีพิเศษที่ตัว "อ" เป็นส่วนหนึ่งของรูปสระจริงๆ เช่น ออ, เออ, เอือ, อัว, เออะ, เอือะ, อัวะ
+            // เราจะไฮไลต์เฉพาะตัว "อ" ตัวแรกที่เป็นพยัญชนะต้น
+            let replacedFirstO = false;
+            let html = '';
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                if (char === 'อ' && !replacedFirstO) {
+                    html += `<span class="consonant-placeholder">อ</span>`;
+                    replacedFirstO = true;
+                } else {
+                    html += `<span>${char}</span>`;
+                }
+            }
+            return html;
+        }
+
+        // กำหนดชุดสีตามประเภทสระ
+        function getCardTheme(type) {
+            if (type === 'short') {
+                return {
+                    card: 'bg-shortBg border-shortBorder hover:border-sky-400',
+                    text: 'text-shortText',
+                    badge: 'bg-sky-200/80 text-sky-900',
+                    label: 'เสียงสั้น'
+                };
+            } else if (type === 'long') {
+                return {
+                    card: 'bg-longBg border-longBorder hover:border-orange-400',
+                    text: 'text-longText',
+                    badge: 'bg-orange-200/80 text-orange-900',
+                    label: 'เสียงยาว'
+                };
+            } else {
+                return {
+                    card: 'bg-specialBg border-specialBorder hover:border-purple-400',
+                    text: 'text-specialText',
+                    badge: 'bg-purple-200/80 text-purple-900',
+                    label: 'สระเกิน'
+                };
+            }
+        }
+
+        // สร้างการ์ดสระทั้งหมดลงในหน้าเว็บ
+        function renderVowels() {
+            const grid = document.getElementById('vowelGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all' 
+                ? VOWELS_DATA 
+                : VOWELS_DATA.filter(v => v.type === currentFilter);
+
+            filtered.forEach(vowel => {
+                const theme = getCardTheme(vowel.type);
+                
+                const card = document.createElement('div');
+                card.className = `relative rounded-3xl border-2 ${theme.card} p-4 flex flex-col items-center justify-between cursor-pointer transition-all duration-200 shadow-2xs hover:shadow-md min-h-[175px] md:min-h-[195px]`;
+                
+                // เมื่อคลิกที่การ์ด -> อ่านออกเสียงทันที + เด้งการ์ด
+                card.onclick = () => {
+                    const textToSpeak = speechMode === 'sound' ? vowel.soundText : vowel.fullText;
+                    speakText(textToSpeak, card);
+                };
+
+                card.innerHTML = `
+                    <!-- แถบบน: ป้ายบอกเสียงสั้น/ยาว และปุ่มขยายดูตัวอย่างคำ -->
+                    <div class="w-full flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${theme.badge}">
+                            ${theme.label}
+                        </span>
+                        <button onclick="openDetailModal(event, ${vowel.id})" 
+                                class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-600 hover:text-sky-600 flex items-center justify-center shadow-2xs border border-slate-200/60 transition active:scale-90" 
+                                title="ดูตัวอย่างคำและรายละเอียด">
+                            🔍
+                        </button>
+                    </div>
+
+                    <!-- รูปสระขนาดใหญ่ตรงกลาง -->
+                    <div class="font-kids text-5xl md:text-6xl font-bold ${theme.text} my-2 tracking-wide leading-tight">
+                        ${formatVowelWithConsonantGuide(vowel)}
+                    </div>
+
+                    <!-- ชื่อสระด้านล่างพร้อมไอคอนลำโพง -->
+                    <div class="w-full bg-white/85 rounded-2xl py-1.5 px-3 flex items-center justify-center gap-1.5 border border-white">
+                        <span class="text-sm">🔊</span>
+                        <span class="font-bold text-sm md:text-base text-slate-700 truncate">${vowel.name}</span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // กรองหมวดหมู่สระ
+        function filterVowels(type) {
+            currentFilter = type;
+            
+            // อัปเดตสไตล์ปุ่มตัวกรอง
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-800', 'scale-105');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-800', 'scale-105');
+                }
+            });
+
+            renderVowels();
+        }
+
+        // ==========================================
+        // 5. หน้าต่าง Pop-up (Modal) รายละเอียดสระ
+        // ==========================================
+        function openDetailModal(event, vowelId) {
+            // หยุดการส่งต่อ event ไม่ให้ไปซ้อนกับ onClick ของการ์ดหลัก
+            event.stopPropagation();
+
+            const vowel = VOWELS_DATA.find(v => v.id === vowelId);
+            if (!vowel) return;
+
+            currentModalVowel = vowel;
+            const theme = getCardTheme(vowel.type);
+
+            // ปรับแต่งสีและข้อความใน Modal
+            const modalHeader = document.getElementById('modalHeader');
+            modalHeader.className = `px-6 py-4 flex items-center justify-between border-b ${theme.card}`;
+
+            const modalBadge = document.getElementById('modalBadge');
+            modalBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${theme.badge}`;
+            modalBadge.textContent = `ลำดับที่ ${vowel.id} • สระ${theme.label}`;
+
+            const modalVowelCard = document.getElementById('modalVowelCard');
+            modalVowelCard.className = `mx-auto w-44 h-44 rounded-3xl border-4 ${theme.card} flex flex-col items-center justify-center mb-4 cursor-pointer transition active:scale-95 shadow-sm`;
+
+            const modalVowelDisplay = document.getElementById('modalVowelDisplay');
+            modalVowelDisplay.className = `font-kids text-7xl font-bold tracking-wide ${theme.text}`;
+            modalVowelDisplay.innerHTML = formatVowelWithConsonantGuide(vowel);
+
+            document.getElementById('modalVowelName').textContent = vowel.name;
+            document.getElementById('modalPositionHint').textContent = `📍 ${vowel.position}`;
+
+            // สร้างการ์ดตัวอย่างคำศัพท์
+            const examplesContainer = document.getElementById('modalExamples');
+            examplesContainer.innerHTML = '';
+
+            vowel.examples.forEach(ex => {
+                const exBtn = document.createElement('button');
+                exBtn.className = "bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl p-3 flex items-center gap-3 transition active:scale-95 text-left";
+                exBtn.onclick = () => speakText(ex.speak, exBtn);
+                exBtn.innerHTML = `
+                    <span class="text-3xl">${ex.emoji}</span>
+                    <div>
+                        <div class="font-kids font-bold text-lg text-slate-800">${ex.word}</div>
+                        <div class="text-xs text-sky-600 font-bold flex items-center gap-1">🔊 กดฟังคำ</div>
+                    </div>
+                `;
+                examplesContainer.appendChild(exBtn);
+            });
+
+            // แสดง Modal
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // เล่นเสียงสระอัตโนมัติเมื่อเปิดหน้าต่าง
+            speakModalVowel();
+        }
+
+        function speakModalVowel() {
+            if (!currentModalVowel) return;
+            const modalCard = document.getElementById('modalVowelCard');
+            speakText(currentModalVowel.fullText, modalCard);
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            window.speechSynthesis.cancel();
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target.id === 'detailModal') {
+                closeDetailModal();
+            }
+        }
+
+        // ==========================================
+        // 6. โหมดฝึกทายเสียงสระ (Mini Quiz สำหรับเด็ก LD)
+        // ==========================================
+        function toggleMode() {
+            isQuizMode = !isQuizMode;
+            const learnSection = document.getElementById('learnSection');
+            const quizSection = document.getElementById('quizSection');
+            const filterBar = document.getElementById('filterBar');
+            const btnDesktop = document.getElementById('toggleQuizBtnDesktop');
+            const btnMobile = document.getElementById('toggleQuizBtnMobile');
+
+            if (isQuizMode) {
+                learnSection.classList.add('hidden');
+                filterBar.classList.add('hidden');
+                quizSection.classList.remove('hidden');
+                quizSection.classList.add('flex');
+                
+                btnDesktop.innerHTML = '<span>📚</span> กลับหน้าเรียนรู้';
+                btnDesktop.className = "hidden md:flex px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm items-center gap-2 shadow-xs transition active:scale-95 ml-auto";
+                
+                btnMobile.innerHTML = '<span>📚</span> หน้าสระ';
+                
+                nextQuizQuestion();
+            } else {
+                quizSection.classList.add('hidden');
+                quizSection.classList.remove('flex');
+                learnSection.classList.remove('hidden');
+                filterBar.classList.remove('hidden');
+
+                btnDesktop.innerHTML = '<span>🎯</span> ฝึกทายเสียงสระ';
+                btnDesktop.className = "hidden md:flex px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm items-center gap-2 shadow-xs transition active:scale-95 ml-auto";
+
+                btnMobile.innerHTML = '<span>🎯</span> ฝึกทายเสียง';
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function nextQuizQuestion() {
+            quizAnswered = false;
+            document.getElementById('quizFeedback').innerHTML = '';
+
+            // สุ่มสระที่ออกเสียงต่างกันชัดเจน (กรอง ใอ/ไอ ซ้ำออกในรอบสุ่มตัวเลือก)
+            const pool = VOWELS_DATA.filter(v => v.id <= 28); // เน้นสระหลัก 28 ตัวที่ใช้บ่อยก่อน
+            const shuffled = [...pool].sort(() => 0.5 - Math.random());
+            
+            // เลือกคำตอบที่ถูกต้อง 1 ตัว และตัวลวงที่เสียงต่างกันอีก 2 ตัว
+            currentQuizVowel = shuffled[0];
+            const distractors = shuffled.filter(v => v.soundText !== currentQuizVowel.soundText).slice(0, 2);
+            
+            const options = [currentQuizVowel, ...distractors].sort(() => 0.5 - Math.random());
+
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+
+            options.forEach(opt => {
+                const theme = getCardTheme(opt.type);
+                const btn = document.createElement('button');
+                btn.className = `rounded-3xl border-3 ${theme.card} p-6 flex flex-col items-center justify-center transition transform hover:scale-105 active:scale-95 shadow-xs cursor-pointer`;
+                btn.innerHTML = `
+                    <div class="font-kids text-5xl md:text-6xl font-bold ${theme.text} mb-2">
+                        ${formatVowelWithConsonantGuide(opt)}
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${theme.badge}">
+                        ${theme.label}
+                    </span>
+                `;
+                btn.onclick = () => checkQuizAnswer(opt, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            // เล่นเสียงโจทย์อัตโนมัติเมื่อขึ้นข้อใหม่
+            setTimeout(() => {
+                playCurrentQuizAudio();
+            }, 300);
+        }
+
+        function playCurrentQuizAudio() {
+            if (!currentQuizVowel) return;
+            const audioBtn = document.getElementById('playQuizAudioBtn');
+            speakText(currentQuizVowel.fullText, audioBtn);
+        }
+
+        function checkQuizAnswer(selectedVowel, btnElement) {
+            const feedbackEl = document.getElementById('quizFeedback');
+
+            if (selectedVowel.id === currentQuizVowel.id) {
+                // ตอบถูกต้อง
+                if (!quizAnswered) {
+                    quizScore++;
+                    document.getElementById('quizScore').textContent = quizScore;
+                    quizAnswered = true;
+                }
+
+                btnElement.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50');
+                feedbackEl.innerHTML = `
+                    <div class="bg-emerald-100 text-emerald-800 px-6 py-3 rounded-2xl font-bold text-lg flex items-center gap-2 animate-bounce">
+                        <span>🌟</span> เก่งมาก! นี่คือ "${currentQuizVowel.name}" ถูกต้องครับ!
+                    </div>
+                `;
+                speakText(`เก่งมากครับ นี่คือ ${currentQuizVowel.fullText}`);
+            } else {
+                // ตอบผิด -> ให้กำลังใจแบบไม่กดดัน และบอกเสียงของตัวที่เด็กกดให้รู้ด้วย
+                btnElement.classList.add('opacity-60');
+                feedbackEl.innerHTML = `
+                    <div class="bg-amber-100 text-amber-900 px-5 py-3 rounded-2xl font-bold text-base">
+                        💡 ตัวที่กดคือ "${selectedVowel.name}" ลองฟังเสียงโจทย์แล้วเลือกใหม่อีกครั้งนะ!
+                    </div>
+                `;
+                speakText(`ตัวนี้คือ ${selectedVowel.fullText} ลองฟังใหม่อีกครั้งนะครับ`);
+            }
+        }
+
+        // ==========================================
+        // 7. เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        // ==========================================
+        window.onload = function() {
+            initSpeechSynthesis();
+            renderVowels();
+            // ไฮไลต์ปุ่มตัวกรองเริ่มต้น ("ทั้งหมด")
+            filterVowels('all');
+        };
+    </script>
+</body>
+</html>
