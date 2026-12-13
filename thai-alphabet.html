@@ -1,0 +1,3739 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผจญภัยในสวนพยัญชนะ ก–ฮ | ละมุนสื่อ</title>
+    <!-- โหลดฟอนต์ภาษาไทยแบบมีหัว (Noto Sans Thai Looped และ Sarabun) เพื่อความถูกต้องทางการศึกษา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & PALETTE (โทนสีพาสเทล อบอุ่น สบายตา แบรนด์ละมุนสื่อ)
+           ========================================================================== */
+        :root {
+            --bg-cream: #FFFDF7;
+            --bg-card: #FFFFFF;
+            --bg-soft: #F7F4EB;
+            
+            --pink-primary: #F4A6B8;
+            --pink-light: #FCE8ED;
+            --pink-dark: #D67A90;
+            
+            --sage-primary: #9EC5AB;
+            --sage-light: #E8F3EC;
+            --sage-dark: #5C8D6E;
+            
+            --blue-primary: #9AC8EB;
+            --blue-light: #E7F3FC;
+            --blue-dark: #558BB5;
+            
+            --yellow-primary: #F7D98C;
+            --yellow-light: #FEF7E2;
+            --yellow-dark: #C99E38;
+            
+            --lavender-primary: #C3B1E1;
+            --lavender-light: #F1ECFA;
+            --lavender-dark: #7E66A8;
+            
+            --text-main: #4A4238;
+            --text-muted: #7D7265;
+            --border-soft: #EAE3D5;
+            
+            --font-thai: 'Noto Sans Thai Looped', 'Sarabun', 'Tahoma', 'Thonburi', sans-serif;
+            --font-char-clear: 'Sarabun', 'Noto Sans Thai Looped', 'Tahoma', sans-serif;
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --shadow-soft: 0 6px 20px rgba(74, 66, 56, 0.06);
+            --shadow-hover: 0 10px 25px rgba(74, 66, 56, 0.1);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-thai);
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: radial-gradient(#EAE3D5 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        button {
+            font-family: var(--font-thai);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ตัวพยัญชนะขนาดใหญ่ ใช้ฟอนต์ Sarabun น้ำหนัก 500 เพื่อให้หัวหยักและห่วงของ ฑ ฆ ซ ชัดเจน ไม่ทึบตัน */
+        .thai-char-hero {
+            font-family: var(--font-char-clear);
+            font-weight: 500;
+            line-height: 1.25;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================================================
+           3. TOP BAR & NAVIGATION
+           ========================================================================== */
+        .top-bar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--border-soft);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-home {
+            background: var(--pink-light);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 2px solid var(--pink-primary);
+        }
+
+        .btn-home:hover {
+            background: var(--pink-primary);
+            color: #fff;
+        }
+
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: var(--bg-soft);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .stat-pill.stars {
+            background: var(--yellow-light);
+            border-color: var(--yellow-primary);
+        }
+
+        .stat-pill.flowers {
+            background: var(--sage-light);
+            border-color: var(--sage-primary);
+        }
+
+        .btn-icon-top {
+            background: var(--blue-light);
+            border: 1.5px solid var(--blue-primary);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-icon-top:hover {
+            background: var(--blue-primary);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTAINER & VIEWS
+           ========================================================================== */
+        .app-container {
+            max-width: 1040px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px 70px;
+            flex: 1;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           5. HOME VIEW (หน้าแรกสวนพยัญชนะ)
+           ========================================================================== */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--yellow-light) 50%, var(--sage-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            border: 2px solid #FFFFFF;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .progress-overview {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            border: 2px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .progress-track {
+            height: 14px;
+            background: var(--bg-soft);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 6px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sage-primary), var(--pink-primary));
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .category-section {
+            margin-bottom: 32px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-left: 6px;
+        }
+
+        .category-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            border: 2px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 145px;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 0;
+            color: var(--text-main);
+        }
+
+        /* Theme colors for cards */
+        .theme-pink { border-color: var(--pink-primary); }
+        .theme-pink .menu-card-icon { background: var(--pink-light); }
+        
+        .theme-sage { border-color: var(--sage-primary); }
+        .theme-sage .menu-card-icon { background: var(--sage-light); }
+        
+        .theme-blue { border-color: var(--blue-primary); }
+        .theme-blue .menu-card-icon { background: var(--blue-light); }
+        
+        .theme-lavender { border-color: var(--lavender-primary); }
+        .theme-lavender .menu-card-icon { background: var(--lavender-light); }
+        
+        .theme-yellow { border-color: var(--yellow-primary); }
+        .theme-yellow .menu-card-icon { background: var(--yellow-light); }
+
+        /* ==========================================================================
+           6. SHARED ACTIVITY COMPONENTS (ปุ่ม, การ์ด, ตัวเลือก)
+           ========================================================================== */
+        .activity-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .activity-title-group h2 {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .activity-title-group p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .control-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+
+        .pill-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border-soft);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .pill-btn.active {
+            background: var(--sage-primary);
+            border-color: var(--sage-dark);
+            color: #fff;
+        }
+
+        .pill-btn.pink.active {
+            background: var(--pink-primary);
+            border-color: var(--pink-dark);
+            color: #fff;
+        }
+
+        .pill-btn.blue.active {
+            background: var(--blue-primary);
+            border-color: var(--blue-dark);
+            color: #fff;
+        }
+
+        .pill-btn.lavender.active {
+            background: var(--lavender-primary);
+            border-color: var(--lavender-dark);
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: var(--pink-primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 4px 0 var(--pink-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-dark);
+        }
+
+        .btn-secondary {
+            background: var(--sage-primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 4px 0 var(--sage-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-blue {
+            background: var(--blue-primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 4px 0 var(--blue-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 2px solid var(--border-soft);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-board {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            border: 2px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-box {
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 1.05rem;
+            font-weight: 600;
+            max-width: 600px;
+            width: 100%;
+            display: none;
+        }
+
+        .feedback-box.success {
+            display: block;
+            background: var(--sage-light);
+            border: 2px solid var(--sage-primary);
+            color: #2E5A3E;
+        }
+
+        .feedback-box.gentle {
+            display: block;
+            background: var(--yellow-light);
+            border: 2px solid var(--yellow-primary);
+            color: #6E5214;
+        }
+
+        /* ==========================================================================
+           7. ACTIVITY 1: FLASHCARDS (สวนพยัญชนะ)
+           ========================================================================== */
+        .flashcard-stage {
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .flashcard-box {
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--pink-light) 100%);
+            border: 3px solid var(--pink-primary);
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .fc-order-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--pink-primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .fc-status-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .fc-char {
+            font-size: clamp(6rem, 18vw, 9rem);
+            color: var(--text-main);
+            margin: 10px 0;
+        }
+
+        .fc-word {
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            font-weight: 700;
+            color: var(--pink-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fc-trivia {
+            margin-top: 12px;
+            background: var(--yellow-light);
+            border: 1.5px solid var(--yellow-primary);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            color: #6E5214;
+        }
+
+        .fc-audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .fc-nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            gap: 10px;
+        }
+
+        .fc-self-eval {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 2px dashed var(--border-soft);
+            flex-wrap: wrap;
+        }
+
+        .all-chars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .mini-char-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .mini-char-card:hover {
+            border-color: var(--pink-primary);
+            background: var(--pink-light);
+        }
+
+        .mini-char-card .char {
+            font-family: var(--font-char-clear);
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .mini-char-card .word {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           8. OPTION GRIDS (หูไวใจเก่ง, เติมตัวที่หายไป, แบบทดสอบ)
+           ========================================================================== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 520px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid.four-cols {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 680px;
+            }
+        }
+
+        .option-btn {
+            background: var(--bg-card);
+            border: 3px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 20px 12px;
+            font-size: 3.3rem;
+            font-weight: 500;
+            color: var(--text-main);
+            box-shadow: 0 4px 0 var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--blue-primary);
+            background: var(--blue-light);
+        }
+
+        .option-btn.correct {
+            background: var(--sage-light);
+            border-color: var(--sage-dark);
+            color: #2E5A3E;
+            box-shadow: 0 4px 0 var(--sage-dark);
+        }
+
+        .option-btn.wrong {
+            background: var(--yellow-light);
+            border-color: var(--yellow-dark);
+            opacity: 0.75;
+        }
+
+        .big-speaker-btn {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            color: #fff;
+            font-size: 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(85, 139, 181, 0.35);
+            margin: 10px auto;
+        }
+
+        .big-speaker-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==========================================================================
+           9. ACTIVITY 3: MATCHING GAME (คู่หูพยัญชนะ)
+           ========================================================================== */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 680px;
+            width: 100%;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .match-card {
+            background: var(--bg-card);
+            border: 2.5px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--border-soft);
+        }
+
+        .match-card.char-side {
+            font-size: 2.4rem;
+        }
+
+        .match-card.selected {
+            border-color: var(--blue-dark);
+            background: var(--blue-light);
+            transform: scale(1.02);
+        }
+
+        .match-card.matched {
+            background: var(--sage-light);
+            border-color: var(--sage-primary);
+            color: var(--sage-dark);
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        /* ==========================================================================
+           10. ACTIVITY 4: LETTER DETECTIVE (นักสืบตัวอักษร)
+           ========================================================================== */
+        .detective-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 480px;
+            width: 100%;
+            margin: 18px auto;
+        }
+
+        .detective-cell {
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 3px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            font-size: 2.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detective-cell.found {
+            background: var(--sage-light);
+            border-color: var(--sage-dark);
+            color: #2E5A3E;
+        }
+
+        .detective-cell.confused {
+            background: var(--pink-light);
+            border-color: var(--pink-dark);
+        }
+
+        .compare-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: var(--bg-soft);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+            border: 2px solid var(--border-soft);
+            flex-wrap: wrap;
+        }
+
+        .compare-char-card {
+            background: #fff;
+            border: 2px solid var(--pink-primary);
+            border-radius: var(--radius-md);
+            padding: 16px 28px;
+            text-align: center;
+        }
+
+        .compare-char-card .big {
+            font-size: 5.5rem;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        /* ==========================================================================
+           11. ACTIVITY 5: ALPHABET TRAIN (รถไฟ ก–ฮ)
+           ========================================================================== */
+        .train-track-wrap {
+            width: 100%;
+            overflow-x: auto;
+            padding: 16px 8px;
+            margin: 12px 0;
+        }
+
+        .train-cars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 8px;
+            transition: transform 1s ease;
+        }
+
+        .train-cars.departing {
+            transform: translateX(40px);
+        }
+
+        .train-engine {
+            font-size: 3.4rem;
+            line-height: 1;
+            padding-bottom: 6px;
+        }
+
+        .train-car {
+            width: 74px;
+            height: 82px;
+            background: var(--pink-light);
+            border: 3px dashed var(--pink-primary);
+            border-radius: 16px 16px 8px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .train-car.filled {
+            background: var(--sage-light);
+            border-style: solid;
+            border-color: var(--sage-dark);
+            color: #2E5A3E;
+        }
+
+        .train-car::after {
+            content: '⚪   ⚪';
+            position: absolute;
+            bottom: -14px;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+        }
+
+        .train-pool {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .train-token {
+            width: 72px;
+            height: 72px;
+            background: var(--bg-card);
+            border: 3px solid var(--blue-primary);
+            border-radius: var(--radius-md);
+            font-size: 2.5rem;
+            font-weight: 500;
+            box-shadow: 0 4px 0 var(--blue-primary);
+        }
+
+        .train-token.used {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           12. ACTIVITY 6: MISSING LETTER (เติมตัวที่หายไป)
+           ========================================================================== */
+        .sequence-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .seq-box {
+            width: 72px;
+            height: 82px;
+            background: var(--bg-soft);
+            border: 2.5px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.7rem;
+            font-weight: 500;
+        }
+
+        .seq-box.blank {
+            background: var(--yellow-light);
+            border: 3px dashed var(--yellow-dark);
+            color: var(--yellow-dark);
+        }
+
+        .seq-box.solved {
+            background: var(--sage-light);
+            border: 3px solid var(--sage-dark);
+            color: #2E5A3E;
+        }
+
+        /* ==========================================================================
+           13. ACTIVITY 7: MEMORY GARDEN (เปิดการ์ดตามหาคู่)
+           ========================================================================== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 560px;
+            width: 100%;
+            margin: 12px auto;
+        }
+
+        .mem-card {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            border: 3px solid var(--lavender-primary);
+            background: linear-gradient(135deg, var(--lavender-light), #FFFFFF);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 6px;
+            box-shadow: 0 4px 0 var(--lavender-primary);
+        }
+
+        .mem-card.flipped {
+            background: #FFFFFF;
+            border-color: var(--pink-primary);
+        }
+
+        .mem-card.matched {
+            background: var(--sage-light);
+            border-color: var(--sage-dark);
+            cursor: default;
+        }
+
+        .mem-card .char-big {
+            font-size: clamp(2.1rem, 6vw, 2.9rem);
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .mem-card .word-small {
+            font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           14. ACTIVITY 8: GROW YOUR GARDEN (ภารกิจปลูกดอกไม้)
+           ========================================================================== */
+        .garden-plot {
+            background: linear-gradient(180deg, #E7F3FC 0%, #E7F3FC 62%, #E5D3B3 62%, #D4BE98 100%);
+            border-radius: var(--radius-lg);
+            border: 3px solid var(--sage-primary);
+            padding: 20px;
+            width: 100%;
+            min-height: 220px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .flower-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        /* ==========================================================================
+           15. ACTIVITY 9: ADAPTIVE REVIEW (สวนทบทวนของฉัน)
+           ========================================================================== */
+        .mastery-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .legend-item {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .status-unseen { background: #F5F5F5; color: #757575; border-color: #E0E0E0; }
+        .status-learning { background: var(--blue-light); color: #2C5E8A; border-color: var(--blue-primary); }
+        .status-review { background: var(--pink-light); color: #8F384D; border-color: var(--pink-primary); }
+        .status-mastered { background: var(--sage-light); color: #2E5A3E; border-color: var(--sage-primary); }
+
+        .mastery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+            gap: 10px;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .mastery-cell {
+            border-radius: var(--radius-sm);
+            padding: 10px 4px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .mastery-cell .m-char {
+            font-size: 2.1rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .mastery-cell .m-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* ==========================================================================
+           16. TEACHER AUDIO & SETTINGS MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 66, 56, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-cream);
+            border-radius: var(--radius-lg);
+            max-width: 720px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            border: 3px solid var(--pink-primary);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-soft);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .setting-group {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .setting-group h4 {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        select.form-select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border-soft);
+            font-family: var(--font-thai);
+            font-size: 0.95rem;
+            background: var(--bg-cream);
+            color: var(--text-main);
+        }
+
+        .tts-test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tts-mini-btn {
+            background: var(--blue-light);
+            border: 1.5px solid var(--blue-primary);
+            border-radius: 10px;
+            padding: 8px 4px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .tts-mini-btn:hover {
+            background: var(--blue-primary);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           17. BRANDING FOOTER (ละมุนสื่อ มุมขวาล่างอย่างเรียบร้อย)
+           ========================================================================== */
+        .lamoon-brand-badge {
+            position: fixed;
+            bottom: 12px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid var(--border-soft);
+            padding: 5px 12px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        /* Toast notification */
+        .toast-msg {
+            position: fixed;
+            bottom: 54px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text-main);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 300;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         แถบเมนูด้านบน (TOP NAVIGATION BAR)
+         ====================================================================== -->
+    <header class="top-bar">
+        <div class="nav-left">
+            <button class="btn-home" id="btnHome" onclick="navigateTo('home')" style="display: none;">
+                🏡 กลับหน้าสวนหลัก
+            </button>
+            <span id="currentHeaderTitle" style="font-weight: 700; font-size: 1.05rem;">🌼 สวนพยัญชนะ ก–ฮ</span>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-pill stars" title="ดาวสะสม">
+                <span>⭐</span>
+                <span id="statStars">0</span>
+            </div>
+            <div class="stat-pill flowers" title="ดอกไม้ที่ปลูกสำเร็จ">
+                <span>🌸</span>
+                <span id="statFlowers">0</span>
+            </div>
+            <button class="btn-icon-top" onclick="openModal('audioModal')">
+                🔊 ทดสอบเสียง
+            </button>
+            <button class="btn-icon-top" onclick="openModal('teacherModal')">
+                ⚙️ เมนูครู
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         พื้นที่หลักของแอปพลิเคชัน (MAIN CONTAINER)
+         ====================================================================== -->
+    <main class="app-container">
+
+        <!-- ******************************************************************
+             หน้าแรก: สวนพยัญชนะ (HOME VIEW)
+             ****************************************************************** -->
+        <section id="view-home" class="view-section active">
+            <div class="hero-banner">
+                <div style="font-size: 2.2rem; margin-bottom: 6px;">🌼🌱🦋</div>
+                <h1 class="hero-title">ผจญภัยในสวนพยัญชนะ</h1>
+                <p class="hero-subtitle">เรียนรู้ ก–ฮ ทีละตัว สนุกได้ทุกวัน</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="navigateTo('flashcards')">
+                        🃏 เริ่มต้นเรียนรู้ ก–ฮ
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถบความก้าวหน้าโดยรวม -->
+            <div class="progress-overview">
+                <div class="progress-bar-wrap">
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem;">
+                        <span>🌱 ความก้าวหน้าในสวนพยัญชนะ</span>
+                        <span id="homeMasteryText">จำได้แล้ว 0 / 44 ตัว</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="homeMasteryBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">
+                    ชุดที่เลือกสอน: <strong id="homeSelectedSetLabel">ทั้งหมด 44 ตัว</strong>
+                </div>
+            </div>
+
+            <!-- หมวดที่ 1: เริ่มต้นเรียนรู้ -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-badge" style="background: var(--pink-light); color: var(--pink-dark);">หมวดที่ 1</span>
+                    <h2 class="category-title">เริ่มต้นเรียนรู้</h2>
+                </div>
+                <div class="menu-grid">
+                    <button class="menu-card theme-pink" onclick="navigateTo('flashcards')">
+                        <div class="menu-card-icon">🃏</div>
+                        <h3>สวนพยัญชนะ Flashcards</h3>
+                    </button>
+                </div>
+            </div>
+
+            <!-- หมวดที่ 2: เล่นและฝึกฝน -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-badge" style="background: var(--sage-light); color: var(--sage-dark);">หมวดที่ 2</span>
+                    <h2 class="category-title">เล่นและฝึกฝน</h2>
+                </div>
+                <div class="menu-grid">
+                    <button class="menu-card theme-blue" onclick="navigateTo('listen')">
+                        <div class="menu-card-icon">🎧</div>
+                        <h3>หูไวใจเก่ง</h3>
+                    </button>
+
+                    <button class="menu-card theme-sage" onclick="navigateTo('matching')">
+                        <div class="menu-card-icon">🧩</div>
+                        <h3>คู่หูพยัญชนะ</h3>
+                    </button>
+
+                    <button class="menu-card theme-pink" onclick="navigateTo('detective')">
+                        <div class="menu-card-icon">🔍</div>
+                        <h3>นักสืบตัวอักษร</h3>
+                    </button>
+
+                    <button class="menu-card theme-yellow" onclick="navigateTo('train')">
+                        <div class="menu-card-icon">🚂</div>
+                        <h3>รถไฟ ก–ฮ</h3>
+                    </button>
+
+                    <button class="menu-card theme-blue" onclick="navigateTo('missing')">
+                        <div class="menu-card-icon">✏️</div>
+                        <h3>เติมตัวที่หายไป</h3>
+                    </button>
+
+                    <button class="menu-card theme-lavender" onclick="navigateTo('memory')">
+                        <div class="menu-card-icon">🌷</div>
+                        <h3>เปิดการ์ดตามหาคู่</h3>
+                    </button>
+
+                    <button class="menu-card theme-sage" onclick="navigateTo('garden')">
+                        <div class="menu-card-icon">🌻</div>
+                        <h3>ภารกิจปลูกดอกไม้</h3>
+                    </button>
+                </div>
+            </div>
+
+            <!-- หมวดที่ 3: ทบทวนเฉพาะตัว -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-badge" style="background: var(--lavender-light); color: var(--lavender-dark);">หมวดที่ 3</span>
+                    <h2 class="category-title">ทบทวนเฉพาะตัว</h2>
+                </div>
+                <div class="menu-grid">
+                    <button class="menu-card theme-lavender" onclick="navigateTo('review')">
+                        <div class="menu-card-icon">🌿</div>
+                        <h3>สวนทบทวนของฉัน</h3>
+                    </button>
+                </div>
+            </div>
+
+            <!-- หมวดที่ 4: ประเมินการเรียนรู้ -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-badge" style="background: var(--yellow-light); color: var(--yellow-dark);">หมวดที่ 4</span>
+                    <h2 class="category-title">ประเมินการเรียนรู้</h2>
+                </div>
+                <div class="menu-grid">
+                    <button class="menu-card theme-yellow" onclick="navigateTo('challenge')">
+                        <div class="menu-card-icon">🏆</div>
+                        <h3>พิชิตพยัญชนะไทย</h3>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 1: สวนพยัญชนะ — FLASHCARDS
+             ****************************************************************** -->
+        <section id="view-flashcards" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🃏 สวนพยัญชนะ — Flashcards</h2>
+                    <p>กดที่การ์ดหรือปุ่มลำโพงเพื่อฟังเสียงอ่านพยัญชนะ</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="pill-btn pink active" id="fcModeSingle" onclick="setFlashcardMode('single')">ทีละตัว</button>
+                    <button class="pill-btn pink" id="fcModeGrid" onclick="setFlashcardMode('grid')">ตารางทั้งหมด</button>
+                    <button class="pill-btn pink" id="fcModeShuffle" onclick="setFlashcardMode('shuffle')">สุ่มทบทวน</button>
+                </div>
+            </div>
+
+            <!-- ตัวเลือกชุดการเรียนรู้ 6 ชุด + ทั้งหมด -->
+            <div class="control-strip" id="fcSetSelector"></div>
+
+            <div class="game-board" id="fcBoard">
+                <!-- แสดงผลด้วย JS -->
+            </div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 2: หูไวใจเก่ง — LISTEN & CHOOSE
+             ****************************************************************** -->
+        <section id="view-listen" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🎧 หูไวใจเก่ง — Listen & Choose</h2>
+                    <p>กดปุ่มลำโพงเพื่อฟังเสียง แล้วเลือกพยัญชนะที่ถูกต้อง</p>
+                </div>
+                <div class="stat-pill" id="listenProgress">ข้อที่ 1 / 10</div>
+            </div>
+
+            <div class="control-strip" id="listenSetSelector"></div>
+
+            <div class="game-board" id="listenBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 3: คู่หูพยัญชนะ — MATCHING GAME
+             ****************************************************************** -->
+        <section id="view-matching" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🧩 คู่หูพยัญชนะ — Matching Game</h2>
+                    <p>กดเลือกพยัญชนะ 1 ใบ และกดเลือกคำเรียกประจำตัวที่คู่กัน</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="pill-btn active" onclick="initMatching(4, this)">ง่าย (4 คู่)</button>
+                    <button class="pill-btn" onclick="initMatching(6, this)">ปานกลาง (6 คู่)</button>
+                    <button class="pill-btn" onclick="initMatching(8, this)">ท้าทาย (8 คู่)</button>
+                </div>
+            </div>
+
+            <div class="game-board" id="matchingBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 4: นักสืบตัวอักษร — LETTER DETECTIVE
+             ****************************************************************** -->
+        <section id="view-detective" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🔍 นักสืบตัวอักษร — Letter Detective</h2>
+                    <p>สังเกตหัวและเส้นของพยัญชนะที่คล้ายกัน แล้วตามหาตัวเป้าหมายให้ครบ</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="pill-btn pink active" id="detModeHunt" onclick="setDetectiveMode('hunt')">ภารกิจค้นหา</button>
+                    <button class="pill-btn pink" id="detModeCompare" onclick="setDetectiveMode('compare')">เปรียบเทียบคู่เหมือน</button>
+                </div>
+            </div>
+
+            <div class="game-board" id="detectiveBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 5: รถไฟ ก–ฮ — ALPHABET TRAIN
+             ****************************************************************** -->
+        <section id="view-train" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🚂 รถไฟ ก–ฮ — Alphabet Train</h2>
+                    <p>กดเลือกพยัญชนะเรียงตามลำดับ ก–ฮ จากซ้ายไปขวา</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="pill-btn active" onclick="initTrain('easy', this)">ง่าย (เรียงติดกัน 4 ตัว)</button>
+                    <button class="pill-btn" onclick="initTrain('medium', this)">ปานกลาง (เว้นระยะ 5 ตัว)</button>
+                    <button class="pill-btn" onclick="initTrain('hard', this)">ท้าทาย (6 ตัว)</button>
+                </div>
+            </div>
+
+            <div class="game-board" id="trainBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 6: เติมตัวที่หายไป — MISSING LETTER
+             ****************************************************************** -->
+        <section id="view-missing" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>✏️ เติมตัวที่หายไป — Missing Letter</h2>
+                    <p>ดูลำดับพยัญชนะ แล้วเลือกตัวที่หายไปให้ถูกต้อง</p>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button class="pill-btn blue active" onclick="initMissing('easy', this)">ง่าย</button>
+                    <button class="pill-btn blue" onclick="initMissing('hard', this)">ท้าทาย</button>
+                    <span class="stat-pill" id="missingProgress">ข้อที่ 1 / 10</span>
+                </div>
+            </div>
+
+            <div class="game-board" id="missingBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 7: เปิดการ์ดตามหาคู่ — MEMORY GARDEN
+             ****************************************************************** -->
+        <section id="view-memory" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🌷 เปิดการ์ดตามหาคู่ — Memory Garden</h2>
+                    <p>เปิดการ์ดเพื่อจับคู่พยัญชนะกับคำเรียกให้บานเป็นดอกไม้</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="pill-btn lavender active" onclick="initMemory(4, this)">ง่าย (4 คู่)</button>
+                    <button class="pill-btn lavender" onclick="initMemory(6, this)">ปานกลาง (6 คู่)</button>
+                    <button class="pill-btn lavender" onclick="initMemory(8, this)">ท้าทาย (8 คู่)</button>
+                </div>
+            </div>
+
+            <div class="game-board" id="memoryBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 8: ภารกิจปลูกดอกไม้ — GROW YOUR GARDEN
+             ****************************************************************** -->
+        <section id="view-garden" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🌻 ภารกิจปลูกดอกไม้ — Grow Your Garden</h2>
+                    <p>ทำภารกิจย่อยให้ครบ 4 ข้อ เพื่อปลูกดอกไม้ต้นใหม่ในสวนของเรา</p>
+                </div>
+                <div class="stat-pill flowers" id="gardenFlowerCount">ดอกไม้ในสวน: 0 ดอก</div>
+            </div>
+
+            <div class="game-board" id="gardenBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 9: สวนทบทวนของฉัน — ADAPTIVE REVIEW
+             ****************************************************************** -->
+        <section id="view-review" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🌿 สวนทบทวนของฉัน — Adaptive Review</h2>
+                    <p>ติดตามการเรียนรู้รายตัว และฝึกทบทวนพยัญชนะที่ควรฝึกเพิ่มเติม</p>
+                </div>
+                <button class="btn-primary" onclick="startAdaptiveSession()">
+                    🌱 เริ่มฝึกทบทวนเฉพาะตัว
+                </button>
+            </div>
+
+            <div class="game-board" id="reviewBoard"></div>
+        </section>
+
+        <!-- ******************************************************************
+             กิจกรรมที่ 10: พิชิตพยัญชนะไทย — FINAL CHALLENGE
+             ****************************************************************** -->
+        <section id="view-challenge" class="view-section">
+            <div class="activity-header">
+                <div class="activity-title-group">
+                    <h2>🏆 พิชิตพยัญชนะไทย — Final Challenge</h2>
+                    <p>แบบประเมินทักษะครบ 4 ด้าน จำนวน 20 ข้อ</p>
+                </div>
+                <div class="stat-pill" id="challengeProgress">พร้อมเริ่มทำแบบประเมิน</div>
+            </div>
+
+            <div class="game-board" id="challengeBoard"></div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         หน้าต่างทดสอบเสียงสำหรับครู (AUDIO SETTINGS MODAL)
+         ====================================================================== -->
+    <div class="modal-overlay" id="audioModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🔊 ตั้งค่าและทดสอบเสียงภาษาไทย (สำหรับครู)</h3>
+                <button class="pill-btn" onclick="closeModal('audioModal')">✕ ปิด</button>
+            </div>
+
+            <div id="ttsStatusAlert" class="feedback-box gentle" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+            <div class="setting-group">
+                <h4>1. เลือกเสียงภาษาไทยที่มีในอุปกรณ์</h4>
+                <select id="voiceSelect" class="form-select" onchange="onVoiceChange()"></select>
+                <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-blue" onclick="testDefaultAudio()">🔊 ทดสอบเสียง “กอ ไก่ ขอ ไข่”</button>
+                    <button class="btn-outline" onclick="refreshVoices()">🔄 ค้นหาเสียงอีกครั้ง</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h4>2. ความเร็วในการอ่านออกเสียง</h4>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="pill-btn blue" id="rateSlow" onclick="setSpeechRate(0.70)">ช้า (0.70)</button>
+                    <button class="pill-btn blue active" id="rateNormal" onclick="setSpeechRate(0.88)">ปกติ (0.88)</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h4>3. เสียงเอฟเฟกต์ประกอบการเล่น</h4>
+                <button class="pill-btn active" id="toggleSfxBtn" onclick="toggleSfx()">🔔 เปิดเสียงเอฟเฟกต์อยู่</button>
+            </div>
+
+            <div class="setting-group">
+                <h4>4. ตารางทดสอบเสียงพยัญชนะทั้ง 44 ตัว (กดเพื่อฟังทีละตัว)</h4>
+                <div class="tts-test-grid" id="ttsAllGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         หน้าต่างเมนูตั้งค่าสำหรับครู (TEACHER SETTINGS MODAL)
+         ====================================================================== -->
+    <div class="modal-overlay" id="teacherModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>⚙️ เมนูตั้งค่าสำหรับครูและผู้ปกครอง</h3>
+                <button class="pill-btn" onclick="closeModal('teacherModal')">✕ ปิด</button>
+            </div>
+
+            <div class="setting-group">
+                <h4>1. เลือกชุดพยัญชนะเริ่มต้นสำหรับห้องเรียน</h4>
+                <select id="teacherSetSelect" class="form-select" onchange="setGlobalCharSet(this.value)">
+                    <option value="all">ทั้งหมด 44 ตัว (ก–ฮ)</option>
+                    <option value="0">ชุดที่ 1: ก–ง (7 ตัว)</option>
+                    <option value="1">ชุดที่ 2: จ–ฏ (8 ตัว)</option>
+                    <option value="2">ชุดที่ 3: ฐ–ถ (7 ตัว)</option>
+                    <option value="3">ชุดที่ 4: ท–ฝ (7 ตัว)</option>
+                    <option value="4">ชุดที่ 5: พ–ว (8 ตัว)</option>
+                    <option value="5">ชุดที่ 6: ศ–ฮ (7 ตัว)</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <h4>2. จำนวนข้อต่อรอบ (สำหรับเกมฝึกฝน)</h4>
+                <div style="display: flex; gap: 10px;">
+                    <button class="pill-btn" id="qCount5" onclick="setQuestionCount(5)">5 ข้อ</button>
+                    <button class="pill-btn active" id="qCount10" onclick="setQuestionCount(10)">10 ข้อ</button>
+                    <button class="pill-btn" id="qCount20" onclick="setQuestionCount(20)">20 ข้อ</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h4>3. การแสดงผล</h4>
+                <button class="btn-outline" onclick="toggleFullscreen()">🖥️ เปิด/ปิด โหมดเต็มหน้าจอ</button>
+            </div>
+
+            <div class="setting-group">
+                <h4>4. สรุปความก้าวหน้าของผู้เรียน (บันทึกในเครื่องนี้)</h4>
+                <p id="teacherProgressSummary" style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;"></p>
+                <div id="resetConfirmArea">
+                    <button class="btn-outline" style="border-color: var(--pink-dark); color: var(--pink-dark);" onclick="showResetConfirm()">
+                        🗑️ รีเซ็ตข้อมูลการเรียนรู้ทั้งหมด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         สัญลักษณ์แบรนด์ "ละมุนสื่อ" มุมขวาล่างอย่างเรียบร้อย
+         ====================================================================== -->
+    <div class="lamoon-brand-badge">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="7" r="4.5" fill="#F4A6B8"/>
+            <circle cx="16" cy="25" r="4.5" fill="#F4A6B8"/>
+            <circle cx="7" cy="16" r="4.5" fill="#F4A6B8"/>
+            <circle cx="25" cy="16" r="4.5" fill="#F4A6B8"/>
+            <circle cx="9.6" cy="9.6" r="4.2" fill="#FCE8ED"/>
+            <circle cx="22.4" cy="22.4" r="4.2" fill="#FCE8ED"/>
+            <circle cx="22.4" cy="9.6" r="4.2" fill="#FCE8ED"/>
+            <circle cx="9.6" cy="22.4" r="4.2" fill="#FCE8ED"/>
+            <circle cx="16" cy="16" r="5" fill="#F7D98C"/>
+        </svg>
+        <span>ละมุนสื่อ</span>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-msg" id="toastMsg"></div>
+
+    <!-- ======================================================================
+         JAVASCRIPT LOGIC: ฐานข้อมูลกลาง, ระบบเสียง, ระบบติดตามผล และเกมทั้ง 10
+         ====================================================================== -->
+    <script>
+        /* ====================================================================
+           1. ฐานข้อมูลกลางพยัญชนะไทยทั้ง 44 ตัว (เรียงลำดับถูกต้อง + คำอ่าน TTS)
+           ==================================================================== */
+        const THAI_CONSONANTS = [
+            { order: 1, char: 'ก', word: 'ไก่', full: 'ก ไก่', tts: 'กอ ไก่', emoji: '🐔', set: 0, confusable: ['ถ', 'ภ'] },
+            { order: 2, char: 'ข', word: 'ไข่', full: 'ข ไข่', tts: 'ขอ ไข่', emoji: '🥚', set: 0, confusable: ['ช', 'ฃ'] },
+            { order: 3, char: 'ฃ', word: 'ขวด', full: 'ฃ ขวด', tts: 'ขอ ขวด', emoji: '🍼', set: 0, confusable: ['ซ', 'ข'], trivia: 'เกร็ดความรู้: ฃ ขวด ปัจจุบันเลิกใช้ในการสะกดคำทั่วไปแล้ว แต่ยังคงอนุรักษ์ไว้ในพยัญชนะไทย 44 ตัว' },
+            { order: 4, char: 'ค', word: 'ควาย', full: 'ค ควาย', tts: 'คอ ควาย', emoji: '🐃', set: 0, confusable: ['ด', 'ต', 'ศ'] },
+            { order: 5, char: 'ฅ', word: 'คน', full: 'ฅ คน', tts: 'คอ คน', emoji: '🧑', set: 0, confusable: ['ค', 'ด', 'ต'], trivia: 'เกร็ดความรู้: ฅ คน ปัจจุบันเลิกใช้ในการสะกดคำทั่วไปแล้ว แต่ยังคงอนุรักษ์ไว้ในพยัญชนะไทย 44 ตัว' },
+            { order: 6, char: 'ฆ', word: 'ระฆัง', full: 'ฆ ระฆัง', tts: 'คอ ระ-ฆัง', emoji: '🔔', set: 0, confusable: ['ม', 'ฒ'] },
+            { order: 7, char: 'ง', word: 'งู', full: 'ง งู', tts: 'งอ งู', emoji: '🐍', set: 0, confusable: ['ว', 'จ'] },
+
+            { order: 8, char: 'จ', word: 'จาน', full: 'จ จาน', tts: 'จอ จาน', emoji: '🍽️', set: 1, confusable: ['ฉ', 'ว'] },
+            { order: 9, char: 'ฉ', word: 'ฉิ่ง', full: 'ฉ ฉิ่ง', tts: 'ฉอ ฉิ่ง', emoji: '🎶', set: 1, confusable: ['จ', 'น'] },
+            { order: 10, char: 'ช', word: 'ช้าง', full: 'ช ช้าง', tts: 'ชอ ช้าง', emoji: '🐘', set: 1, confusable: ['ข', 'ซ'] },
+            { order: 11, char: 'ซ', word: 'โซ่', full: 'ซ โซ่', tts: 'ซอ โซ่', emoji: '⛓️', set: 1, confusable: ['ฃ', 'ช'] },
+            { order: 12, char: 'ฌ', word: 'เฌอ', full: 'ฌ เฌอ', tts: 'ชอ เฌอ', emoji: '🌳', set: 1, confusable: ['ญ', 'ฒ'] },
+            { order: 13, char: 'ญ', word: 'หญิง', full: 'ญ หญิง', tts: 'ยอ หญิง', emoji: '👧', set: 1, confusable: ['ฌ', 'ณ'] },
+            { order: 14, char: 'ฎ', word: 'ชฎา', full: 'ฎ ชฎา', tts: 'ดอ ชะ-ดา', emoji: '👑', set: 1, confusable: ['ฏ', 'ภ'] },
+            { order: 15, char: 'ฏ', word: 'ปฏัก', full: 'ฏ ปฏัก', tts: 'ตอ ปะ-ตัก', emoji: '🔱', set: 1, confusable: ['ฎ', 'ภ'] },
+
+            { order: 16, char: 'ฐ', word: 'ฐาน', full: 'ฐ ฐาน', tts: 'ถอ ฐาน', emoji: '🏛️', set: 2, confusable: ['ร', 'ธ'] },
+            { order: 17, char: 'ฑ', word: 'มณโฑ', full: 'ฑ มณโฑ', tts: 'ทอ มน-โท', emoji: '👸', set: 2, confusable: ['ท', 'ฒ'] },
+            { order: 18, char: 'ฒ', word: 'ผู้เฒ่า', full: 'ฒ ผู้เฒ่า', tts: 'ทอ ผู้-เฒ่า', emoji: '👴', set: 2, confusable: ['ฑ', 'ต'] },
+            { order: 19, char: 'ณ', word: 'เณร', full: 'ณ เณร', tts: 'นอ เณร', emoji: '🧘', set: 2, confusable: ['ญ', 'ฌ'] },
+            { order: 20, char: 'ด', word: 'เด็ก', full: 'ด เด็ก', tts: 'ดอ เด็ก', emoji: '🧒', set: 2, confusable: ['ค', 'ต'] },
+            { order: 21, char: 'ต', word: 'เต่า', full: 'ต เต่า', tts: 'ตอ เต่า', emoji: '🐢', set: 2, confusable: ['ด', 'ค'] },
+            { order: 22, char: 'ถ', word: 'ถุง', full: 'ถ ถุง', tts: 'ถอ ถุง', emoji: '🛍️', set: 2, confusable: ['ก', 'ภ'] },
+
+            { order: 23, char: 'ท', word: 'ทหาร', full: 'ท ทหาร', tts: 'ทอ ทะ-หาน', emoji: '🪖', set: 3, confusable: ['ฑ', 'ห'] },
+            { order: 24, char: 'ธ', word: 'ธง', full: 'ธ ธง', tts: 'ทอ ธง', emoji: '🚩', set: 3, confusable: ['ร', 'ฐ'] },
+            { order: 25, char: 'น', word: 'หนู', full: 'น หนู', tts: 'นอ หนู', emoji: '🐭', set: 3, confusable: ['ม', 'ฉ'] },
+            { order: 26, char: 'บ', word: 'ใบไม้', full: 'บ ใบไม้', tts: 'บอ ใบ-ไม้', emoji: '🍃', set: 3, confusable: ['ป', 'ษ'] },
+            { order: 27, char: 'ป', word: 'ปลา', full: 'ป ปลา', tts: 'ปอ ปลา', emoji: '🐟', set: 3, confusable: ['บ', 'ฝ'] },
+            { order: 28, char: 'ผ', word: 'ผึ้ง', full: 'ผ ผึ้ง', tts: 'ผอ ผึ้ง', emoji: '🐝', set: 3, confusable: ['ฝ', 'พ'] },
+            { order: 29, char: 'ฝ', word: 'ฝา', full: 'ฝ ฝา', tts: 'ฝอ ฝา', emoji: '🍲', set: 3, confusable: ['ผ', 'ฟ'] },
+
+            { order: 30, char: 'พ', word: 'พาน', full: 'พ พาน', tts: 'พอ พาน', emoji: '🏆', set: 4, confusable: ['ฟ', 'ผ'] },
+            { order: 31, char: 'ฟ', word: 'ฟัน', full: 'ฟ ฟัน', tts: 'ฟอ ฟัน', emoji: '🦷', set: 4, confusable: ['พ', 'ฝ'] },
+            { order: 32, char: 'ภ', word: 'สำเภา', full: 'ภ สำเภา', tts: 'พอ สำ-เภา', emoji: '⛵', set: 4, confusable: ['ก', 'ถ'] },
+            { order: 33, char: 'ม', word: 'ม้า', full: 'ม ม้า', tts: 'มอ ม้า', emoji: '🐴', set: 4, confusable: ['น', 'ฆ'] },
+            { order: 34, char: 'ย', word: 'ยักษ์', full: 'ย ยักษ์', tts: 'ยอ ยักษ์', emoji: '👹', set: 4, confusable: ['ผ', 'พ'] },
+            { order: 35, char: 'ร', word: 'เรือ', full: 'ร เรือ', tts: 'รอ เรือ', emoji: '🚣', set: 4, confusable: ['ธ', 'ฐ'] },
+            { order: 36, char: 'ล', word: 'ลิง', full: 'ล ลิง', tts: 'ลอ ลิง', emoji: '🐒', set: 4, confusable: ['ส', 'อ'] },
+            { order: 37, char: 'ว', word: 'แหวน', full: 'ว แหวน', tts: 'วอ แหวน', emoji: '💍', set: 4, confusable: ['ง', 'จ'] },
+
+            { order: 38, char: 'ศ', word: 'ศาลา', full: 'ศ ศาลา', tts: 'สอ สา-ลา', emoji: '🏯', set: 5, confusable: ['ค', 'ส', 'ษ'] },
+            { order: 39, char: 'ษ', word: 'ฤๅษี', full: 'ษ ฤๅษี', tts: 'สอ รือ-สี', emoji: '🧙‍♂️', set: 5, confusable: ['บ', 'ส', 'ศ'] },
+            { order: 40, char: 'ส', word: 'เสือ', full: 'ส เสือ', tts: 'สอ เสือ', emoji: '🐯', set: 5, confusable: ['ล', 'ศ', 'ษ'] },
+            { order: 41, char: 'ห', word: 'หีบ', full: 'ห หีบ', tts: 'หอ หีบ', emoji: '🧳', set: 5, confusable: ['ท', 'ฬ'] },
+            { order: 42, char: 'ฬ', word: 'จุฬา', full: 'ฬ จุฬา', tts: 'ลอ จุ-ลา', emoji: '🪁', set: 5, confusable: ['พ', 'ห'] },
+            { order: 43, char: 'อ', word: 'อ่าง', full: 'อ อ่าง', tts: 'ออ อ่าง', emoji: '🥣', set: 5, confusable: ['ฮ', 'ล'] },
+            { order: 44, char: 'ฮ', word: 'นกฮูก', full: 'ฮ นกฮูก', tts: 'ฮอ นก-ฮูก', emoji: '🦉', set: 5, confusable: ['อ', 'ฬ'] }
+        ];
+
+        const CHAR_SETS = [
+            { id: 0, name: 'ชุดที่ 1: ก–ง', count: 7 },
+            { id: 1, name: 'ชุดที่ 2: จ–ฏ', count: 8 },
+            { id: 2, name: 'ชุดที่ 3: ฐ–ถ', count: 7 },
+            { id: 3, name: 'ชุดที่ 4: ท–ฝ', count: 7 },
+            { id: 4, name: 'ชุดที่ 5: พ–ว', count: 8 },
+            { id: 5, name: 'ชุดที่ 6: ศ–ฮ', count: 7 }
+        ];
+
+        const CONFUSABLE_PAIRS = [
+            ['ก', 'ถ'], ['ก', 'ภ'], ['ถ', 'ภ'],
+            ['ข', 'ช'], ['ฃ', 'ซ'], ['ช', 'ซ'],
+            ['ค', 'ด'], ['ด', 'ต'], ['ค', 'ศ'],
+            ['ฎ', 'ฏ'], ['บ', 'ป'], ['บ', 'ษ'],
+            ['ผ', 'ฝ'], ['พ', 'ฟ'], ['น', 'ม'],
+            ['ศ', 'ษ'], ['ษ', 'ส'], ['ล', 'ส'],
+            ['อ', 'ฮ'], ['ร', 'ธ'], ['ญ', 'ณ']
+        ];
+
+        /* ====================================================================
+           2. STATE & PERSISTENCE (localStorage)
+           ==================================================================== */
+        const STORAGE_KEY = 'lamoon_thai_alphabet_v1';
+
+        let appState = {
+            stars: 0,
+            flowers: [], // array of flower colors/types
+            selectedSet: 'all', // 'all' or 0..5
+            questionCount: 10,
+            sfxEnabled: true,
+            speechRate: 0.88,
+            selectedVoiceURI: '',
+            charStats: {} // { 'ก': { seen: 0, correctFirst: 0, wrong: 0, streak: 0, flagReview: false, confusedWith: {} } }
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('ไม่สามารถอ่าน localStorage ได้ ใช้ค่าเริ่มต้นแทน');
+            }
+            // Initialize charStats for all 44 characters
+            THAI_CONSONANTS.forEach(item => {
+                if (!appState.charStats[item.char]) {
+                    appState.charStats[item.char] = {
+                        seen: 0,
+                        correctFirst: 0,
+                        wrong: 0,
+                        streak: 0,
+                        flagReview: false,
+                        confusedWith: {}
+                    };
+                }
+            });
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('ไม่สามารถบันทึก localStorage ได้');
+            }
+            updateGlobalUI();
+        }
+
+        function getCharMasteryStatus(char) {
+            const st = appState.charStats[char];
+            if (!st || (st.seen === 0 && !st.flagReview)) return 'unseen';
+            if (st.flagReview || (st.wrong > 0 && st.streak < 2)) return 'review';
+            if (st.streak >= 3) return 'mastered';
+            return 'learning';
+        }
+
+        function recordAttempt(targetChar, isCorrect, isFirstTry = true, chosenChar = null) {
+            const st = appState.charStats[targetChar];
+            if (!st) return;
+
+            if (isFirstTry) st.seen += 1;
+
+            if (isCorrect) {
+                if (isFirstTry) {
+                    st.correctFirst += 1;
+                    st.streak += 1;
+                    if (st.streak >= 3) {
+                        st.flagReview = false;
+                    }
+                }
+            } else {
+                st.wrong += 1;
+                st.streak = 0;
+                st.flagReview = true;
+                if (chosenChar && chosenChar !== targetChar) {
+                    st.confusedWith[chosenChar] = (st.confusedWith[chosenChar] || 0) + 1;
+                }
+            }
+            saveState();
+        }
+
+        function addStars(count) {
+            appState.stars += count;
+            saveState();
+            playSfx('star');
+        }
+
+        function addFlower() {
+            const flowerTypes = ['🌸', '🌼', '🌷', '🌻', '🌺', '🪻'];
+            const picked = flowerTypes[appState.flowers.length % flowerTypes.length];
+            appState.flowers.push(picked);
+            addStars(3);
+            playSfx('bloom');
+            saveState();
+            return picked;
+        }
+
+        /* ====================================================================
+           3. ROBUST THAI TTS AUDIO ENGINE (Web Speech API)
+           ==================================================================== */
+        const AudioEngine = {
+            voices: [],
+            thaiVoices: [],
+            currentUtterance: null,
+            isSupported: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+            audioFilesMap: {}, // โครงสร้างพร้อมรองรับไฟล์เสียง MP3/WAV ในอนาคตหากต้องการเพิ่ม
+
+            init() {
+                if (!this.isSupported) {
+                    this.updateStatusAlert(false);
+                    return;
+                }
+                this.loadVoices();
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = () => this.loadVoices();
+                }
+            },
+
+            loadVoices() {
+                if (!this.isSupported) return;
+                const allVoices = speechSynthesis.getVoices();
+                if (!allVoices || allVoices.length === 0) return;
+
+                this.voices = allVoices;
+                // คัดกรองเฉพาะเสียงภาษาไทย (th-TH หรือ lang ที่ขึ้นต้นด้วย th)
+                this.thaiVoices = allVoices.filter(v => 
+                    v.lang && (v.lang.toLowerCase() === 'th-th' || v.lang.toLowerCase().startsWith('th'))
+                );
+
+                // เรียงลำดับให้ความสำคัญกับ th-TH และ Local Voice ก่อน
+                this.thaiVoices.sort((a, b) => {
+                    const aExact = a.lang.toLowerCase() === 'th-th' ? 1 : 0;
+                    const bExact = b.lang.toLowerCase() === 'th-th' ? 1 : 0;
+                    if (aExact !== bExact) return bExact - aExact;
+                    return (b.localService ? 1 : 0) - (a.localService ? 1 : 0);
+                });
+
+                this.populateVoiceDropdown();
+                this.updateStatusAlert(this.thaiVoices.length > 0);
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('voiceSelect');
+                if (!select) return;
+                select.innerHTML = '';
+
+                if (this.thaiVoices.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'ไม่พบเสียงภาษาไทยในอุปกรณ์นี้';
+                    select.appendChild(opt);
+                    return;
+                }
+
+                this.thaiVoices.forEach((v, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang}) ${v.localService ? '• ในเครื่อง' : ''}`;
+                    select.appendChild(opt);
+                });
+
+                if (appState.selectedVoiceURI && this.thaiVoices.some(v => v.voiceURI === appState.selectedVoiceURI)) {
+                    select.value = appState.selectedVoiceURI;
+                } else {
+                    appState.selectedVoiceURI = this.thaiVoices[0].voiceURI;
+                    select.value = appState.selectedVoiceURI;
+                }
+            },
+
+            updateStatusAlert(hasThai) {
+                const alertBox = document.getElementById('ttsStatusAlert');
+                if (!alertBox) return;
+                if (!this.isSupported || !hasThai) {
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = '⚠️ อุปกรณ์นี้อาจไม่รองรับเสียงอ่านภาษาไทย กรุณาลองเปลี่ยนเสียงอ่าน หรือเปิดผ่านคอมพิวเตอร์หรือ iPad (ระบบจะไม่นำเสียงภาษาอังกฤษมาอ่านแทน)';
+                } else {
+                    alertBox.style.display = 'block';
+                    alertBox.className = 'feedback-box success';
+                    alertBox.textContent = `✅ พบเสียงภาษาไทยในอุปกรณ์จำนวน ${this.thaiVoices.length} เสียง พร้อมใช้งาน (กดปุ่มทดสอบเพื่อฟังเสียงจริง)`;
+                }
+            },
+
+            speak(ttsText, customRate = null) {
+                if (!ttsText) return;
+
+                // ตรวจสอบว่ามีเสียงภาษาไทยหรือไม่ ห้ามใช้เสียงภาษาอังกฤษอ่านแทนเด็ดขาด
+                if (!this.isSupported) {
+                    showToast('อุปกรณ์นี้ไม่รองรับระบบอ่านออกเสียง');
+                    return;
+                }
+
+                if (this.thaiVoices.length === 0) {
+                    this.loadVoices();
+                    if (this.thaiVoices.length === 0) {
+                        showToast('ไม่พบเสียงภาษาไทยในอุปกรณ์นี้');
+                        return;
+                    }
+                }
+
+                try {
+                    // จัดการสถานะที่ค้างอยู่เฉพาะเมื่อกำลังพูดหรือค้าง
+                    if (speechSynthesis.speaking || speechSynthesis.pending) {
+                        speechSynthesis.cancel();
+                    }
+                    if (speechSynthesis.paused) {
+                        speechSynthesis.resume();
+                    }
+
+                    const utterance = new SpeechSynthesisUtterance(ttsText);
+                    utterance.lang = 'th-TH';
+                    utterance.volume = 1.0;
+                    utterance.pitch = 1.0;
+                    utterance.rate = customRate || appState.speechRate || 0.88;
+
+                    const chosenVoice = this.thaiVoices.find(v => v.voiceURI === appState.selectedVoiceURI) || this.thaiVoices[0];
+                    if (chosenVoice) {
+                        utterance.voice = chosenVoice;
+                    }
+
+                    // เก็บ reference ป้องกัน Garbage Collection บน Safari/iOS
+                    this.currentUtterance = utterance;
+
+                    utterance.onend = () => {
+                        this.currentUtterance = null;
+                    };
+
+                    utterance.onerror = (e) => {
+                        this.currentUtterance = null;
+                        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+                            console.warn('TTS Error:', e.error);
+                        }
+                    };
+
+                    speechSynthesis.speak(utterance);
+                } catch (err) {
+                    console.warn('TTS Exception:', err);
+                }
+            },
+
+            speakChar(charObj, isSlow = false) {
+                if (!charObj) return;
+                const rate = isSlow ? 0.68 : appState.speechRate;
+                this.speak(charObj.tts, rate);
+            }
+        };
+
+        /* ====================================================================
+           4. SOFT WEB AUDIO API SOUND EFFECTS (เสียงเอฟเฟกต์นุ่มนวล)
+           ==================================================================== */
+        let audioCtx = null;
+
+        function playSfx(type) {
+            if (!appState.sfxEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContext) return;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(310, now);
+                    osc.frequency.setValueAtTime(260, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'flip') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'star' || type === 'bloom') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.24);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                // หากอุปกรณ์ไม่รองรับ Web Audio ให้ทำงานต่อได้ตามปกติ
+            }
+        }
+
+        /* ====================================================================
+           5. HELPER FUNCTIONS & NAVIGATION
+           ==================================================================== */
+        function getFilteredConsonants(setFilter = appState.selectedSet) {
+            if (setFilter === 'all') return [...THAI_CONSONANTS];
+            const setNum = parseInt(setFilter, 10);
+            return THAI_CONSONANTS.filter(c => c.set === setNum);
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getCharObj(char) {
+            return THAI_CONSONANTS.find(c => c.char === char);
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastMsg');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function updateGlobalUI() {
+            document.getElementById('statStars').textContent = appState.stars;
+            document.getElementById('statFlowers').textContent = appState.flowers.length;
+
+            let masteredCount = 0;
+            THAI_CONSONANTS.forEach(c => {
+                if (getCharMasteryStatus(c.char) === 'mastered') masteredCount++;
+            });
+
+            document.getElementById('homeMasteryText').textContent = `จำได้แล้ว ${masteredCount} / 44 ตัว`;
+            document.getElementById('homeMasteryBar').style.width = `${Math.round((masteredCount / 44) * 100)}%`;
+
+            const setLabel = appState.selectedSet === 'all' 
+                ? 'ทั้งหมด 44 ตัว' 
+                : CHAR_SETS[parseInt(appState.selectedSet, 10)].name;
+            document.getElementById('homeSelectedSetLabel').textContent = setLabel;
+            document.getElementById('teacherSetSelect').value = String(appState.selectedSet);
+
+            // Update teacher summary
+            const summaryEl = document.getElementById('teacherProgressSummary');
+            if (summaryEl) {
+                summaryEl.textContent = `จำได้แล้ว ${masteredCount} ตัว | ดาวสะสม ${appState.stars} ดวง | ดอกไม้ ${appState.flowers.length} ดอก`;
+            }
+        }
+
+        function navigateTo(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.add('active');
+
+            const btnHome = document.getElementById('btnHome');
+            const headerTitle = document.getElementById('currentHeaderTitle');
+
+            const titles = {
+                home: '🌼 สวนพยัญชนะ ก–ฮ',
+                flashcards: '🃏 สวนพยัญชนะ Flashcards',
+                listen: '🎧 หูไวใจเก่ง',
+                matching: '🧩 คู่หูพยัญชนะ',
+                detective: '🔍 นักสืบตัวอักษร',
+                train: '🚂 รถไฟ ก–ฮ',
+                missing: '✏️ เติมตัวที่หายไป',
+                memory: '🌷 เปิดการ์ดตามหาคู่',
+                garden: '🌻 ภารกิจปลูกดอกไม้',
+                review: '🌿 สวนทบทวนของฉัน',
+                challenge: '🏆 พิชิตพยัญชนะไทย'
+            };
+
+            headerTitle.textContent = titles[viewName] || '🌼 สวนพยัญชนะ ก–ฮ';
+            btnHome.style.display = viewName === 'home' ? 'none' : 'inline-flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialize selected activity
+            if (viewName === 'flashcards') initFlashcards();
+            if (viewName === 'listen') initListenGame();
+            if (viewName === 'matching') initMatching(4);
+            if (viewName === 'detective') initDetective();
+            if (viewName === 'train') initTrain('easy');
+            if (viewName === 'missing') initMissing('easy');
+            if (viewName === 'memory') initMemory(4);
+            if (viewName === 'garden') initGarden();
+            if (viewName === 'review') renderReviewDashboard();
+            if (viewName === 'challenge') renderChallengeIntro();
+        }
+
+        /* ====================================================================
+           6. ACTIVITY 1: FLASHCARDS (สวนพยัญชนะ)
+           ==================================================================== */
+        let fcState = {
+            set: 'all',
+            mode: 'single', // 'single', 'grid', 'shuffle'
+            list: [],
+            index: 0
+        };
+
+        function initFlashcards() {
+            fcState.set = appState.selectedSet;
+            renderSetButtons('fcSetSelector', fcState.set, (newSet) => {
+                fcState.set = newSet;
+                buildFlashcardList();
+            });
+            buildFlashcardList();
+        }
+
+        function setFlashcardMode(mode) {
+            fcState.mode = mode;
+            ['fcModeSingle', 'fcModeGrid', 'fcModeShuffle'].forEach(id => document.getElementById(id).classList.remove('active'));
+            if (mode === 'single') document.getElementById('fcModeSingle').classList.add('active');
+            if (mode === 'grid') document.getElementById('fcModeGrid').classList.add('active');
+            if (mode === 'shuffle') document.getElementById('fcModeShuffle').classList.add('active');
+            buildFlashcardList();
+        }
+
+        function buildFlashcardList() {
+            let base = getFilteredConsonants(fcState.set);
+            if (fcState.mode === 'shuffle') {
+                base = shuffleArray(base);
+            }
+            fcState.list = base;
+            fcState.index = 0;
+            renderFlashcards();
+        }
+
+        function renderFlashcards() {
+            const board = document.getElementById('fcBoard');
+            if (fcState.mode === 'grid') {
+                let html = '<div class="all-chars-grid">';
+                fcState.list.forEach((item, idx) => {
+                    html += `
+                        <div class="mini-char-card" onclick="AudioEngine.speakChar(getCharObj('${item.char}')); selectSingleFromGrid(${idx});">
+                            <div class="char">${item.char}</div>
+                            <div class="word">${item.word}</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                board.innerHTML = html;
+                return;
+            }
+
+            const item = fcState.list[fcState.index];
+            if (!item) return;
+
+            const status = getCharMasteryStatus(item.char);
+            const statusText = {
+                unseen: '🆕 ยังไม่ฝึก',
+                learning: '🌱 กำลังเรียนรู้',
+                review: '💛 ฝึกเพิ่มเติม',
+                mastered: '⭐ จำได้แล้ว'
+            }[status];
+
+            board.innerHTML = `
+                <div class="flashcard-stage">
+                    <div class="flashcard-box" onclick="AudioEngine.speakChar(getCharObj('${item.char}'))">
+                        <span class="fc-order-badge">ตัวที่ ${item.order} / 44</span>
+                        <span class="fc-status-badge status-${status}">${statusText}</span>
+                        <div class="thai-char-hero fc-char">${item.char}</div>
+                        <div class="fc-word">
+                            <span>${item.emoji}</span>
+                            <span>${item.full}</span>
+                        </div>
+                        ${item.trivia ? `<div class="fc-trivia">💡 ${item.trivia}</div>` : ''}
+                    </div>
+
+                    <div class="fc-audio-controls">
+                        <button class="btn-blue" onclick="AudioEngine.speakChar(getCharObj('${item.char}'), false)">
+                            🔊 ฟังเสียงอ่าน
+                        </button>
+                    </div>
+
+                    <div class="fc-nav-controls">
+                        <button class="btn-outline" onclick="prevFlashcard()" ${fcState.index === 0 ? 'disabled' : ''}>
+                            ◀️ ก่อนหน้า
+                        </button>
+                        <span style="font-weight: 700;">ใบที่ ${fcState.index + 1} / ${fcState.list.length}</span>
+                        <button class="btn-outline" onclick="nextFlashcard()" ${fcState.index === fcState.list.length - 1 ? 'disabled' : ''}>
+                            ถัดไป ▶️
+                        </button>
+                    </div>
+
+                    <div class="fc-self-eval">
+                        <button class="btn-secondary" onclick="evalFlashcard('${item.char}', true)">
+                            ✅ จำได้แล้ว
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSingleFromGrid(idx) {
+            fcState.index = idx;
+            setFlashcardMode('single');
+        }
+
+        function prevFlashcard() {
+            if (fcState.index > 0) {
+                fcState.index--;
+                renderFlashcards();
+            }
+        }
+
+        function nextFlashcard() {
+            if (fcState.index < fcState.list.length - 1) {
+                fcState.index++;
+                renderFlashcards();
+            }
+        }
+
+        function evalFlashcard(char, remembered) {
+            const st = appState.charStats[char];
+            st.seen += 1;
+            if (remembered) {
+                st.streak = Math.max(st.streak + 1, 2);
+                st.flagReview = false;
+                addStars(1);
+                showToast(`เก่งมากเลย! บันทึกการเรียนรู้ตัว "${char}" แล้ว`);
+            } else {
+                st.flagReview = true;
+                st.streak = 0;
+                showToast(`เพิ่มตัว "${char}" เข้าสู่สวนทบทวนของฉันแล้ว`);
+            }
+            saveState();
+            if (fcState.index < fcState.list.length - 1) {
+                nextFlashcard();
+            } else {
+                renderFlashcards();
+            }
+        }
+
+        function renderSetButtons(containerId, activeSet, onSelect) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let html = `<button class="pill-btn ${activeSet === 'all' ? 'active' : ''}" onclick="handleSetClick('${containerId}', 'all')">ทั้งหมด (44)</button>`;
+            CHAR_SETS.forEach(s => {
+                html += `<button class="pill-btn ${String(activeSet) === String(s.id) ? 'active' : ''}" onclick="handleSetClick('${containerId}', '${s.id}')">${s.name}</button>`;
+            });
+            container.innerHTML = html;
+            container._callback = onSelect;
+        }
+
+        function handleSetClick(containerId, val) {
+            const container = document.getElementById(containerId);
+            if (container && container._callback) {
+                renderSetButtons(containerId, val, container._callback);
+                container._callback(val);
+            }
+        }
+
+        /* ====================================================================
+           7. ACTIVITY 2: LISTEN & CHOOSE (หูไวใจเก่ง)
+           ==================================================================== */
+        let listenState = {
+            set: 'all',
+            questions: [],
+            currentIdx: 0,
+            score: 0,
+            firstTry: true,
+            answered: false
+        };
+
+        function initListenGame() {
+            listenState.set = appState.selectedSet;
+            renderSetButtons('listenSetSelector', listenState.set, (newSet) => {
+                listenState.set = newSet;
+                startListenRound();
+            });
+            startListenRound();
+        }
+
+        function startListenRound() {
+            const pool = getFilteredConsonants(listenState.set);
+            const total = Math.min(appState.questionCount, pool.length);
+            listenState.questions = shuffleArray(pool).slice(0, total);
+            listenState.currentIdx = 0;
+            listenState.score = 0;
+            renderListenQuestion();
+        }
+
+        function renderListenQuestion() {
+            const board = document.getElementById('listenBoard');
+            const total = listenState.questions.length;
+            document.getElementById('listenProgress').textContent = `ข้อที่ ${listenState.currentIdx + 1} / ${total}`;
+
+            if (listenState.currentIdx >= total) {
+                addStars(2);
+                board.innerHTML = `
+                    <div style="font-size: 3.5rem;">🎉🎧⭐</div>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">ยอดเยี่ยมมาก! ฝึกฟังครบแล้ว</h3>
+                    <p style="font-size: 1.15rem; margin-bottom: 20px;">ตอบถูกตั้งแต่ครั้งแรก ${listenState.score} จาก ${total} ข้อ</p>
+                    <button class="btn-primary" onclick="startListenRound()">🔄 เล่นอีกครั้ง</button>
+                `;
+                document.getElementById('listenProgress').textContent = 'สำเร็จ!';
+                return;
+            }
+
+            listenState.firstTry = true;
+            listenState.answered = false;
+            const target = listenState.questions[listenState.currentIdx];
+
+            // สร้างตัวเลือก 4 ตัว โดยเน้นตัวที่คล้ายกันหรือสุ่มจากคลัง
+            let distractors = [];
+            if (target.confusable) {
+                target.confusable.forEach(c => {
+                    const obj = getCharObj(c);
+                    if (obj && obj.char !== target.char) distractors.push(obj);
+                });
+            }
+            const others = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== target.char && !distractors.some(d => d.char === c.char)));
+            const options = shuffleArray([target, ...distractors, ...others].slice(0, 4));
+
+            board.innerHTML = `
+                <p style="font-size: 1.15rem; font-weight: 600;">กดปุ่มลำโพงเพื่อฟังเสียงอ่าน แล้วเลือกพยัญชนะให้ถูกต้อง</p>
+                <button class="big-speaker-btn" onclick="AudioEngine.speakChar(getCharObj('${target.char}'))">
+                    🔊
+                </button>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">(กดฟังซ้ำได้ไม่จำกัด)</div>
+
+                <div class="options-grid four-cols">
+                    ${options.map(opt => `
+                        <button class="option-btn thai-char-hero" id="listen-opt-${opt.char}" onclick="checkListenAnswer('${opt.char}', '${target.char}')">
+                            ${opt.char}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="listenFeedback" class="feedback-box"></div>
+
+                <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-outline" onclick="skipListenQuestion()">⏭️ ข้ามข้อนี้ (กรณีไม่ได้ยินเสียง)</button>
+                    <button class="btn-primary" id="listenNextBtn" style="display: none;" onclick="nextListenQuestion()">ข้อถัดไป ➡️</button>
+                </div>
+            `;
+        }
+
+        function checkListenAnswer(chosenChar, targetChar) {
+            if (listenState.answered) return;
+            const btn = document.getElementById(`listen-opt-${chosenChar}`);
+            const fb = document.getElementById('listenFeedback');
+            const targetObj = getCharObj(targetChar);
+            const chosenObj = getCharObj(chosenChar);
+
+            if (chosenChar === targetChar) {
+                listenState.answered = true;
+                btn.classList.add('correct');
+                playSfx('correct');
+                AudioEngine.speakChar(targetObj);
+                recordAttempt(targetChar, true, listenState.firstTry);
+                if (listenState.firstTry) {
+                    listenState.score++;
+                    addStars(1);
+                }
+                fb.className = 'feedback-box success';
+                fb.innerHTML = `🎉 เก่งมากเลย! นี่คือตัว <strong>${targetObj.full}</strong> ${targetObj.emoji}`;
+                document.getElementById('listenNextBtn').style.display = 'inline-flex';
+            } else {
+                btn.classList.add('wrong');
+                btn.disabled = true;
+                playSfx('wrong');
+                recordAttempt(targetChar, false, listenState.firstTry, chosenChar);
+                listenState.firstTry = false;
+                fb.className = 'feedback-box gentle';
+                fb.innerHTML = `💛 ตัวที่เลือกคือ <strong>${chosenObj.full}</strong> ลองฟังเสียงอีกครั้งแล้วสังเกตรูปร่างนะ`;
+            }
+        }
+
+        function nextListenQuestion() {
+            listenState.currentIdx++;
+            renderListenQuestion();
+        }
+
+        function skipListenQuestion() {
+            listenState.currentIdx++;
+            renderListenQuestion();
+        }
+
+        /* ====================================================================
+           8. ACTIVITY 3: MATCHING GAME (คู่หูพยัญชนะ)
+           ==================================================================== */
+        let matchState = {
+            pairsCount: 4,
+            items: [],
+            leftCards: [],
+            rightCards: [],
+            selectedLeft: null,
+            selectedRight: null,
+            matchedChars: new Set()
+        };
+
+        function initMatching(count, btnEl) {
+            if (btnEl) {
+                btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            matchState.pairsCount = count;
+            const pool = getFilteredConsonants(appState.selectedSet);
+            const chosen = shuffleArray(pool.length >= count ? pool : THAI_CONSONANTS).slice(0, count);
+            matchState.items = chosen;
+            matchState.leftCards = shuffleArray(chosen);
+            matchState.rightCards = shuffleArray(chosen);
+            matchState.selectedLeft = null;
+            matchState.selectedRight = null;
+            matchState.matchedChars = new Set();
+            renderMatching();
+        }
+
+        function renderMatching() {
+            const board = document.getElementById('matchingBoard');
+            if (matchState.matchedChars.size === matchState.pairsCount) {
+                addStars(2);
+                board.innerHTML = `
+                    <div style="font-size: 3.5rem;">🧩🌸⭐</div>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">จับคู่สำเร็จครบทุกคู่แล้ว!</h3>
+                    <p style="margin-bottom: 20px;">เก่งมากเลย จำคู่พยัญชนะและคำเรียกได้แม่นยำ</p>
+                    <button class="btn-primary" onclick="initMatching(${matchState.pairsCount})">🔄 เล่นรอบใหม่</button>
+                `;
+                return;
+            }
+
+            board.innerHTML = `
+                <div class="matching-container">
+                    <div class="match-col">
+                        <div style="font-weight: 700; color: var(--text-muted);">พยัญชนะ</div>
+                        ${matchState.leftCards.map(item => {
+                            const isMatched = matchState.matchedChars.has(item.char);
+                            const isSel = matchState.selectedLeft === item.char;
+                            return `
+                                <button class="match-card char-side thai-char-hero ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}"
+                                    onclick="selectMatchLeft('${item.char}')" ${isMatched ? 'disabled' : ''}>
+                                    ${item.char}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="match-col">
+                        <div style="font-weight: 700; color: var(--text-muted);">คำเรียกประจำตัว</div>
+                        ${matchState.rightCards.map(item => {
+                            const isMatched = matchState.matchedChars.has(item.char);
+                            const isSel = matchState.selectedRight === item.char;
+                            return `
+                                <div style="display: flex; gap: 6px;">
+                                    <button class="match-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" style="flex: 1;"
+                                        onclick="selectMatchRight('${item.char}')" ${isMatched ? 'disabled' : ''}>
+                                        <span>${item.emoji}</span>
+                                        <span>${item.word}</span>
+                                    </button>
+                                    <button class="btn-outline" style="padding: 0 12px; border-radius: 16px;" title="ฟังเสียงคำเรียก"
+                                        onclick="AudioEngine.speak('${item.word}')">
+                                        🔊
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                <div id="matchFeedback" class="feedback-box"></div>
+            `;
+        }
+
+        function selectMatchLeft(char) {
+            if (matchState.matchedChars.has(char)) return;
+            matchState.selectedLeft = char;
+            playSfx('flip');
+            checkMatchPair();
+        }
+
+        function selectMatchRight(char) {
+            if (matchState.matchedChars.has(char)) return;
+            matchState.selectedRight = char;
+            playSfx('flip');
+            checkMatchPair();
+        }
+
+        function checkMatchPair() {
+            renderMatching();
+            if (matchState.selectedLeft && matchState.selectedRight) {
+                const left = matchState.selectedLeft;
+                const right = matchState.selectedRight;
+                const fb = document.getElementById('matchFeedback');
+
+                if (left === right) {
+                    matchState.matchedChars.add(left);
+                    const obj = getCharObj(left);
+                    playSfx('correct');
+                    AudioEngine.speakChar(obj);
+                    recordAttempt(left, true, true);
+                    matchState.selectedLeft = null;
+                    matchState.selectedRight = null;
+                    renderMatching();
+                } else {
+                    playSfx('wrong');
+                    recordAttempt(left, false, true, right);
+                    if (fb) {
+                        fb.className = 'feedback-box gentle';
+                        fb.textContent = '💛 ยังไม่ใช่นะ ลองจับคู่ใหม่อีกครั้ง';
+                    }
+                    setTimeout(() => {
+                        matchState.selectedLeft = null;
+                        matchState.selectedRight = null;
+                        renderMatching();
+                    }, 700);
+                }
+            }
+        }
+
+        /* ====================================================================
+           9. ACTIVITY 4: LETTER DETECTIVE (นักสืบตัวอักษร)
+           ==================================================================== */
+        let detState = {
+            mode: 'hunt', // 'hunt' or 'compare'
+            targetChar: 'ป',
+            distractorChar: 'บ',
+            grid: [],
+            foundIndices: new Set(),
+            totalTargets: 0,
+            comparePairIdx: 0
+        };
+
+        function setDetectiveMode(mode) {
+            detState.mode = mode;
+            document.getElementById('detModeHunt').classList.toggle('active', mode === 'hunt');
+            document.getElementById('detModeCompare').classList.toggle('active', mode === 'compare');
+            initDetective();
+        }
+
+        function initDetective() {
+            if (detState.mode === 'compare') {
+                renderDetectiveCompare();
+                return;
+            }
+            const pair = CONFUSABLE_PAIRS[Math.floor(Math.random() * CONFUSABLE_PAIRS.length)];
+            const swap = Math.random() > 0.5;
+            detState.targetChar = swap ? pair[0] : pair[1];
+            detState.distractorChar = swap ? pair[1] : pair[0];
+
+            // สร้างตาราง 12 ช่อง มีตัวเป้าหมาย 4-5 ตัว ที่เหลือเป็นตัวคล้ายกัน
+            const targetCount = 4;
+            detState.totalTargets = targetCount;
+            detState.foundIndices = new Set();
+
+            const cells = [];
+            for (let i = 0; i < targetCount; i++) cells.push(detState.targetChar);
+            for (let i = targetCount; i < 12; i++) {
+                // สุ่มตัวคล้ายเป็นหลัก และมีตัวอื่นปนเล็กน้อย
+                if (i % 3 === 0) {
+                    const extra = THAI_CONSONANTS[Math.floor(Math.random() * THAI_CONSONANTS.length)].char;
+                    cells.push(extra);
+                } else {
+                    cells.push(detState.distractorChar);
+                }
+            }
+            detState.grid = shuffleArray(cells);
+            renderDetectiveHunt();
+        }
+
+        function renderDetectiveHunt() {
+            const board = document.getElementById('detectiveBoard');
+            const targetObj = getCharObj(detState.targetChar);
+            const distObj = getCharObj(detState.distractorChar);
+
+            board.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <span style="font-size: 1.25rem; font-weight: 700;">
+                        ภารกิจ: ตามหาตัว <span style="font-size: 2rem; color: var(--pink-dark);">${targetObj.full}</span> ให้ครบ (${detState.foundIndices.size}/${detState.totalTargets})
+                    </span>
+                    <button class="btn-blue" style="padding: 8px 16px; font-size: 0.95rem;" onclick="AudioEngine.speakChar(getCharObj('${targetObj.char}'))">
+                        🔊 ฟังเสียง
+                    </button>
+                </div>
+
+                <div class="detective-grid">
+                    ${detState.grid.map((ch, idx) => {
+                        const isFound = detState.foundIndices.has(idx);
+                        return `
+                            <button class="detective-cell thai-char-hero ${isFound ? 'found' : ''}" id="det-cell-${idx}"
+                                onclick="checkDetectiveCell(${idx})" ${isFound ? 'disabled' : ''}>
+                                ${ch}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div id="detFeedback" class="feedback-box"></div>
+
+                <div class="compare-box">
+                    <div style="width: 100%; font-weight: 600; font-size: 0.95rem; color: var(--text-muted);">
+                        🔎 แว่นขยายเปรียบเทียบรูปร่าง (สังเกตความแตกต่างของตัวอักษรทั้งสอง)
+                    </div>
+                    <div class="compare-char-card">
+                        <div class="thai-char-hero big">${targetObj.char}</div>
+                        <div style="font-weight: 700; color: var(--pink-dark);">${targetObj.full}</div>
+                    </div>
+                    <div style="font-size: 1.4rem; font-weight: 700;">เทียบกับ</div>
+                    <div class="compare-char-card" style="border-color: var(--blue-primary);">
+                        <div class="thai-char-hero big">${distObj.char}</div>
+                        <div style="font-weight: 700; color: var(--blue-dark);">${distObj.full}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkDetectiveCell(idx) {
+            const chosen = detState.grid[idx];
+            const target = detState.targetChar;
+            const cellEl = document.getElementById(`det-cell-${idx}`);
+            const fb = document.getElementById('detFeedback');
+
+            if (chosen === target) {
+                detState.foundIndices.add(idx);
+                cellEl.classList.add('found');
+                cellEl.disabled = true;
+                playSfx('correct');
+
+                if (detState.foundIndices.size === detState.totalTargets) {
+                    recordAttempt(target, true, true);
+                    addStars(2);
+                    AudioEngine.speakChar(getCharObj(target));
+                    fb.className = 'feedback-box success';
+                    fb.innerHTML = `🎉 ยอดเยี่ยมมากนักสืบ! หาตัว <strong>${getCharObj(target).full}</strong> พบครบทั้งหมดแล้ว 
+                        <br><button class="btn-primary" style="margin-top: 10px;" onclick="initDetective()">🔍 ทำภารกิจถัดไป</button>`;
+                } else {
+                    renderDetectiveHunt();
+                }
+            } else {
+                cellEl.classList.add('confused');
+                playSfx('wrong');
+                recordAttempt(target, false, true, chosen);
+                const chosenObj = getCharObj(chosen);
+                const targetObj = getCharObj(target);
+                fb.className = 'feedback-box gentle';
+                fb.innerHTML = `💛 ตัวนี้คือ <strong>${chosenObj.full}</strong> ลองเทียบกับตัว <strong>${targetObj.full}</strong> ในแว่นขยายด้านล่างนะ`;
+            }
+        }
+
+        function renderDetectiveCompare() {
+            const board = document.getElementById('detectiveBoard');
+            const pair = CONFUSABLE_PAIRS[detState.comparePairIdx % CONFUSABLE_PAIRS.length];
+            const obj1 = getCharObj(pair[0]);
+            const obj2 = getCharObj(pair[1]);
+
+            board.innerHTML = `
+                <h3 style="margin-bottom: 8px;">แว่นขยายสังเกตพยัญชนะคล้ายกัน</h3>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">กดที่ตัวพยัญชนะเพื่อฟังเสียงอ่าน และสังเกตความแตกต่างของรูปร่าง</p>
+
+                <div class="compare-box" style="margin-top: 0;">
+                    <div class="compare-char-card" style="cursor: pointer;" onclick="AudioEngine.speakChar(getCharObj('${obj1.char}'))">
+                        <div class="thai-char-hero" style="font-size: 7rem;">${obj1.char}</div>
+                        <div style="font-size: 1.4rem; font-weight: 700; color: var(--pink-dark);">${obj1.full} 🔊</div>
+                    </div>
+
+                    <div class="compare-char-card" style="cursor: pointer; border-color: var(--blue-primary);" onclick="AudioEngine.speakChar(getCharObj('${obj2.char}'))">
+                        <div class="thai-char-hero" style="font-size: 7rem;">${obj2.char}</div>
+                        <div style="font-size: 1.4rem; font-weight: 700; color: var(--blue-dark);">${obj2.full} 🔊</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 12px;">
+                    <button class="btn-outline" onclick="detState.comparePairIdx = (detState.comparePairIdx - 1 + CONFUSABLE_PAIRS.length) % CONFUSABLE_PAIRS.length; renderDetectiveCompare();">◀️ คู่ก่อนหน้า</button>
+                    <button class="btn-primary" onclick="detState.comparePairIdx = (detState.comparePairIdx + 1) % CONFUSABLE_PAIRS.length; renderDetectiveCompare();">คู่ถัดไป ▶️</button>
+                </div>
+            `;
+        }
+
+        /* ====================================================================
+           10. ACTIVITY 5: ALPHABET TRAIN (รถไฟ ก–ฮ)
+           ==================================================================== */
+        let trainState = {
+            level: 'easy',
+            targetSeq: [],
+            pool: [],
+            filled: []
+        };
+
+        function initTrain(level, btnEl) {
+            if (btnEl) {
+                btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            trainState.level = level;
+
+            let count = level === 'easy' ? 4 : (level === 'medium' ? 5 : 6);
+            let picked = [];
+
+            if (level === 'easy') {
+                // เรียงต่อเนื่องกัน
+                const maxStart = THAI_CONSONANTS.length - count;
+                const startIdx = Math.floor(Math.random() * (maxStart + 1));
+                picked = THAI_CONSONANTS.slice(startIdx, startIdx + count);
+            } else {
+                // ไม่ต่อเนื่องกัน แต่เรียงตามลำดับ ก–ฮ
+                picked = shuffleArray(THAI_CONSONANTS).slice(0, count).sort((a, b) => a.order - b.order);
+            }
+
+            trainState.targetSeq = picked;
+            trainState.pool = shuffleArray(picked);
+            trainState.filled = [];
+            renderTrain();
+        }
+
+        function renderTrain() {
+            const board = document.getElementById('trainBoard');
+            const isComplete = trainState.filled.length === trainState.targetSeq.length;
+
+            board.innerHTML = `
+                <p style="font-weight: 600; font-size: 1.05rem;">
+                    ${trainState.level === 'easy' ? 'เรียงพยัญชนะที่อยู่ติดกันให้ถูกต้อง' : 'เรียงพยัญชนะตามลำดับ ก–ฮ จากตัวที่มาก่อนไปตัวที่มาทีหลัง'}
+                </p>
+
+                <div class="train-track-wrap">
+                    <div class="train-cars ${isComplete ? 'departing' : ''}">
+                        <div class="train-engine">🚂</div>
+                        ${trainState.targetSeq.map((_, idx) => {
+                            const char = trainState.filled[idx];
+                            return `
+                                <div class="train-car thai-char-hero ${char ? 'filled' : ''}">
+                                    ${char || '?'}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="train-pool">
+                    ${trainState.pool.map(item => {
+                        const used = trainState.filled.includes(item.char);
+                        return `
+                            <button class="train-token thai-char-hero ${used ? 'used' : ''}"
+                                onclick="pickTrainChar('${item.char}')">
+                                ${item.char}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div id="trainFeedback" class="feedback-box ${isComplete ? 'success' : ''}">
+                    ${isComplete ? '🎉 ปู๊น ปู๊น! เรียงขบวนรถไฟพยัญชนะได้ถูกต้องสมบูรณ์!' : ''}
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                    ${!isComplete ? `<button class="btn-outline" onclick="trainState.filled = []; renderTrain();">🧹 ล้างคำตอบ</button>` : ''}
+                    <button class="btn-primary" onclick="initTrain('${trainState.level}')">🔄 ขบวนถัดไป</button>
+                </div>
+            `;
+        }
+
+        function pickTrainChar(char) {
+            const nextIdx = trainState.filled.length;
+            const expectedChar = trainState.targetSeq[nextIdx].char;
+
+            if (char === expectedChar) {
+                trainState.filled.push(char);
+                playSfx('correct');
+                AudioEngine.speakChar(getCharObj(char));
+                recordAttempt(char, true, true);
+
+                if (trainState.filled.length === trainState.targetSeq.length) {
+                    addStars(2);
+                }
+                renderTrain();
+            } else {
+                playSfx('wrong');
+                recordAttempt(expectedChar, false, true, char);
+                const fb = document.getElementById('trainFeedback');
+                if (fb) {
+                    fb.className = 'feedback-box gentle';
+                    fb.textContent = `💛 ตัว "${char}" ยังไม่ใช่ตัวถัดไป ลองท่อง ก–ฮ ในใจแล้วเลือกใหม่อีกครั้งนะ`;
+                }
+            }
+        }
+
+        /* ====================================================================
+           11. ACTIVITY 6: MISSING LETTER (เติมตัวที่หายไป)
+           ==================================================================== */
+        let missingState = {
+            level: 'easy',
+            qIdx: 0,
+            total: 10,
+            score: 0,
+            seq: [],
+            blankPos: 2,
+            solved: false,
+            firstTry: true
+        };
+
+        function initMissing(level, btnEl) {
+            if (btnEl) {
+                btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            missingState.level = level;
+            missingState.qIdx = 0;
+            missingState.total = appState.questionCount;
+            missingState.score = 0;
+            nextMissingQuestion();
+        }
+
+        function nextMissingQuestion() {
+            if (missingState.qIdx >= missingState.total) {
+                addStars(2);
+                document.getElementById('missingBoard').innerHTML = `
+                    <div style="font-size: 3.5rem;">✏️🌸⭐</div>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">เติมพยัญชนะครบทุกข้อแล้ว!</h3>
+                    <p style="margin-bottom: 20px;">ทำได้เยี่ยมมาก ตอบถูกครั้งแรก ${missingState.score} / ${missingState.total} ข้อ</p>
+                    <button class="btn-primary" onclick="initMissing('${missingState.level}')">🔄 เล่นอีกครั้ง</button>
+                `;
+                return;
+            }
+
+            document.getElementById('missingProgress').textContent = `ข้อที่ ${missingState.qIdx + 1} / ${missingState.total}`;
+            missingState.solved = false;
+            missingState.firstTry = true;
+
+            const startIdx = Math.floor(Math.random() * (THAI_CONSONANTS.length - 5));
+            missingState.seq = THAI_CONSONANTS.slice(startIdx, startIdx + 5);
+            missingState.blankPos = missingState.level === 'easy' ? 2 : Math.floor(Math.random() * 5);
+
+            const targetObj = missingState.seq[missingState.blankPos];
+            const others = shuffleArray(THAI_CONSONANTS.filter(c => !missingState.seq.some(s => s.char === c.char))).slice(0, 3);
+            const options = shuffleArray([targetObj, ...others]);
+
+            const board = document.getElementById('missingBoard');
+            board.innerHTML = `
+                <p style="font-size: 1.1rem; font-weight: 600;">พยัญชนะตัวใดหายไปจากช่องว่าง?</p>
+
+                <div class="sequence-row">
+                    ${missingState.seq.map((item, idx) => {
+                        if (idx === missingState.blankPos) {
+                            return `<div class="seq-box blank thai-char-hero" id="missingBlankBox">?</div>`;
+                        }
+                        return `<div class="seq-box thai-char-hero">${item.char}</div>`;
+                    }).join('')}
+                </div>
+
+                <div class="options-grid four-cols">
+                    ${options.map(opt => `
+                        <button class="option-btn thai-char-hero" id="miss-opt-${opt.char}" onclick="checkMissingAnswer('${opt.char}', '${targetObj.char}')">
+                            ${opt.char}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="missingFeedback" class="feedback-box"></div>
+
+                <div style="margin-top: 18px; display: flex; gap: 12px;">
+                    <button class="btn-outline" onclick="showMissingHint()">💡 ขอตัวช่วย</button>
+                    <button class="btn-primary" id="missingNextBtn" style="display: none;" onclick="missingState.qIdx++; nextMissingQuestion();">ข้อถัดไป ➡️</button>
+                </div>
+            `;
+        }
+
+        function checkMissingAnswer(chosen, target) {
+            if (missingState.solved) return;
+            const btn = document.getElementById(`miss-opt-${chosen}`);
+            const fb = document.getElementById('missingFeedback');
+            const targetObj = getCharObj(target);
+
+            if (chosen === target) {
+                missingState.solved = true;
+                btn.classList.add('correct');
+                const blankBox = document.getElementById('missingBlankBox');
+                blankBox.classList.remove('blank');
+                blankBox.classList.add('solved');
+                blankBox.textContent = target;
+
+                playSfx('correct');
+                AudioEngine.speakChar(targetObj);
+                recordAttempt(target, true, missingState.firstTry);
+                if (missingState.firstTry) {
+                    missingState.score++;
+                    addStars(1);
+                }
+
+                fb.className = 'feedback-box success';
+                fb.innerHTML = `🎉 ถูกต้อง! ลำดับที่สมบูรณ์คือ <strong>${missingState.seq.map(s => s.char).join(' ')}</strong>`;
+                document.getElementById('missingNextBtn').style.display = 'inline-flex';
+            } else {
+                btn.classList.add('wrong');
+                btn.disabled = true;
+                playSfx('wrong');
+                recordAttempt(target, false, missingState.firstTry, chosen);
+                missingState.firstTry = false;
+                fb.className = 'feedback-box gentle';
+                fb.textContent = '💛 ยังไม่ใช่นะ ลองดูตัวก่อนหน้าและตัวถัดไปอีกครั้ง';
+            }
+        }
+
+        function showMissingHint() {
+            const pos = missingState.blankPos;
+            const prev = pos > 0 ? missingState.seq[pos - 1].full : 'ตัวเริ่มต้น';
+            const next = pos < 4 ? missingState.seq[pos + 1].full : 'ตัวถัดไป';
+            const fb = document.getElementById('missingFeedback');
+            fb.className = 'feedback-box gentle';
+            fb.textContent = `💡 ตัวช่วย: อยู่ถัดจาก "${prev}" และอยู่ก่อนหน้า "${next}"`;
+        }
+
+        /* ====================================================================
+           12. ACTIVITY 7: MEMORY GARDEN (เปิดการ์ดตามหาคู่)
+           ==================================================================== */
+        let memState = {
+            pairs: 4,
+            cards: [],
+            flippedIndices: [],
+            matchedIds: new Set(),
+            lockBoard: false
+        };
+
+        function initMemory(pairs, btnEl) {
+            if (btnEl) {
+                btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            memState.pairs = pairs;
+            const pool = getFilteredConsonants(appState.selectedSet);
+            const chosen = shuffleArray(pool.length >= pairs ? pool : THAI_CONSONANTS).slice(0, pairs);
+
+            let deck = [];
+            chosen.forEach(item => {
+                deck.push({ id: item.char, type: 'char', display: item.char, item });
+                deck.push({ id: item.char, type: 'word', display: `${item.emoji} ${item.word}`, item });
+            });
+
+            memState.cards = shuffleArray(deck);
+            memState.flippedIndices = [];
+            memState.matchedIds = new Set();
+            memState.lockBoard = false;
+            renderMemory();
+        }
+
+        function renderMemory() {
+            const board = document.getElementById('memoryBoard');
+            if (memState.matchedIds.size === memState.pairs) {
+                addStars(3);
+                board.innerHTML = `
+                    <div style="font-size: 3.5rem;">🌷🌸🌼</div>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">ดอกไม้บานเต็มสวนแล้ว!</h3>
+                    <p style="margin-bottom: 20px;">ความจำยอดเยี่ยมมาก จับคู่ครบทุกใบแล้ว</p>
+                    <button class="btn-primary" onclick="initMemory(${memState.pairs})">🔄 เล่นรอบใหม่</button>
+                `;
+                return;
+            }
+
+            board.innerHTML = `
+                <div class="memory-grid">
+                    ${memState.cards.map((card, idx) => {
+                        const isMatched = memState.matchedIds.has(card.id);
+                        const isFlipped = isMatched || memState.flippedIndices.includes(idx);
+
+                        if (isMatched) {
+                            return `
+                                <div class="mem-card matched">
+                                    <div style="font-size: 1.5rem;">🌸</div>
+                                    <div class="thai-char-hero" style="font-size: 1.6rem; font-weight: 700;">${card.item.char}</div>
+                                    <div style="font-size: 0.8rem;">${card.item.word}</div>
+                                </div>
+                            `;
+                        }
+
+                        if (isFlipped) {
+                            return `
+                                <div class="mem-card flipped">
+                                    ${card.type === 'char' 
+                                        ? `<div class="thai-char-hero char-big">${card.display}</div>`
+                                        : `<div class="word-small">${card.display}</div>`
+                                    }
+                                </div>
+                            `;
+                        }
+
+                        return `
+                            <button class="mem-card" onclick="flipMemoryCard(${idx})">
+                                <span style="font-size: 1.8rem;">🌱</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function flipMemoryCard(idx) {
+            if (memState.lockBoard) return;
+            if (memState.flippedIndices.includes(idx)) return;
+            if (memState.flippedIndices.length >= 2) return;
+
+            const card = memState.cards[idx];
+            memState.flippedIndices.push(idx);
+            playSfx('flip');
+
+            if (card.type === 'char') {
+                AudioEngine.speakChar(card.item);
+            }
+
+            renderMemory();
+
+            if (memState.flippedIndices.length === 2) {
+                memState.lockBoard = true;
+                const [i1, i2] = memState.flippedIndices;
+                const c1 = memState.cards[i1];
+                const c2 = memState.cards[i2];
+
+                if (c1.id === c2.id) {
+                    setTimeout(() => {
+                        memState.matchedIds.add(c1.id);
+                        memState.flippedIndices = [];
+                        memState.lockBoard = false;
+                        playSfx('correct');
+                        recordAttempt(c1.id, true, true);
+                        renderMemory();
+                    }, 500);
+                } else {
+                    setTimeout(() => {
+                        memState.flippedIndices = [];
+                        memState.lockBoard = false;
+                        renderMemory();
+                    }, 1100);
+                }
+            }
+        }
+
+        /* ====================================================================
+           13. ACTIVITY 8: GROW YOUR GARDEN (ภารกิจปลูกดอกไม้)
+           ==================================================================== */
+        let gardenMission = {
+            step: 0,
+            totalSteps: 4,
+            tasks: []
+        };
+
+        function initGarden() {
+            gardenMission.step = 0;
+            const pool = shuffleArray(getFilteredConsonants(appState.selectedSet));
+            // สร้าง 4 ภารกิจย่อย: 1) ฟังเสียง 2) จับคู่คำเรียก 3) ค้นหาตัวคล้าย 4) เติมตัวหายไป
+            gardenMission.tasks = [
+                { type: 'listen', target: pool[0] },
+                { type: 'wordMatch', target: pool[1] },
+                { type: 'detective', target: pool[2] },
+                { type: 'missing', target: pool[3] }
+            ];
+            renderGarden();
+        }
+
+        function renderGarden() {
+            const board = document.getElementById('gardenBoard');
+            document.getElementById('gardenFlowerCount').textContent = `ดอกไม้ในสวน: ${appState.flowers.length} ดอก`;
+
+            const plotHtml = `
+                <div class="garden-plot">
+                    ${appState.flowers.length === 0 
+                        ? '<div style="color: #5C4D3C; font-weight: 600; padding: 30px;">🌱 แปลงดินพร้อมแล้ว ทำภารกิจด้านล่างเพื่อปลูกดอกไม้ต้นแรกกันเถอะ!</div>'
+                        : appState.flowers.map(f => `
+                            <div class="flower-item">
+                                <span style="font-size: 2.8rem; line-height: 1;">${f}</span>
+                                <span style="font-size: 1.2rem; line-height: 0.8;">🌿</span>
+                            </div>
+                        `).join('')
+                    }
+                </div>
+            `;
+
+            if (gardenMission.step >= gardenMission.totalSteps) {
+                const newFlower = addFlower();
+                document.getElementById('gardenFlowerCount').textContent = `ดอกไม้ในสวน: ${appState.flowers.length} ดอก`;
+                board.innerHTML = `
+                    <div class="garden-plot">
+                        ${appState.flowers.map(f => `
+                            <div class="flower-item">
+                                <span style="font-size: 2.8rem; line-height: 1;">${f}</span>
+                                <span style="font-size: 1.2rem; line-height: 0.8;">🌿</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="font-size: 3rem;">${newFlower}✨</div>
+                    <h3 style="font-size: 1.5rem; margin: 8px 0;">สวนของเราเติบโตขึ้นอีกแล้ว!</h3>
+                    <p style="margin-bottom: 18px;">ได้รับดอกไม้ต้นใหม่ (${newFlower}) และดาวสะสม 3 ดวง</p>
+                    <button class="btn-secondary" onclick="initGarden()">🌱 ปลูกดอกไม้ต้นต่อไป</button>
+                `;
+                return;
+            }
+
+            const task = gardenMission.tasks[gardenMission.step];
+            const t = task.target;
+            const distractors = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== t.char)).slice(0, 3);
+            const opts = shuffleArray([t, ...distractors]);
+
+            let taskPrompt = '';
+            if (task.type === 'listen') {
+                taskPrompt = `
+                    <div>ภารกิจย่อยที่ ${gardenMission.step + 1}/4: <strong>รดน้ำด้วยเสียง</strong> — ฟังเสียงแล้วเลือกพยัญชนะ</div>
+                    <button class="btn-blue" style="margin: 12px 0;" onclick="AudioEngine.speakChar(getCharObj('${t.char}'))">🔊 ฟังเสียงพยัญชนะ</button>
+                `;
+            } else if (task.type === 'wordMatch') {
+                taskPrompt = `
+                    <div>ภารกิจย่อยที่ ${gardenMission.step + 1}/4: <strong>พรวนดินจับคู่</strong> — ตัวใดคือ <strong>"${t.emoji} ${t.word}"</strong></div>
+                `;
+            } else if (task.type === 'detective') {
+                taskPrompt = `
+                    <div>ภารกิจย่อยที่ ${gardenMission.step + 1}/4: <strong>สังเกตใบไม้</strong> — กดเลือกตัว <strong>"${t.full}"</strong></div>
+                `;
+            } else {
+                const prev = t.order > 1 ? THAI_CONSONANTS[t.order - 2].char : 'เริ่มต้น';
+                taskPrompt = `
+                    <div>ภารกิจย่อยที่ ${gardenMission.step + 1}/4: <strong>รับแสงแดด</strong> — พยัญชนะตัวใดอยู่ถัดจาก <strong>"${prev}"</strong></div>
+                `;
+            }
+
+            board.innerHTML = `
+                ${plotHtml}
+                <div style="width: 100%; max-width: 560px;">
+                    ${taskPrompt}
+                    <div class="options-grid four-cols" style="margin: 14px auto;">
+                        ${opts.map(o => `
+                            <button class="option-btn thai-char-hero" onclick="checkGardenStep('${o.char}', '${t.char}')">
+                                ${o.char}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="gardenFeedback" class="feedback-box"></div>
+                </div>
+            `;
+        }
+
+        function checkGardenStep(chosen, target) {
+            const fb = document.getElementById('gardenFeedback');
+            if (chosen === target) {
+                playSfx('correct');
+                AudioEngine.speakChar(getCharObj(target));
+                recordAttempt(target, true, true);
+                gardenMission.step++;
+                renderGarden();
+            } else {
+                playSfx('wrong');
+                recordAttempt(target, false, true, chosen);
+                fb.className = 'feedback-box gentle';
+                fb.textContent = '💛 ไม่เป็นไรนะ ดอกไม้ยังรอเราอยู่ ลองเลือกใหม่อีกครั้ง';
+            }
+        }
+
+        /* ====================================================================
+           14. ACTIVITY 9: ADAPTIVE REVIEW (สวนทบทวนของฉัน)
+           ==================================================================== */
+        function renderReviewDashboard() {
+            const board = document.getElementById('reviewBoard');
+            let counts = { unseen: 0, learning: 0, review: 0, mastered: 0 };
+            let reviewList = [];
+
+            THAI_CONSONANTS.forEach(item => {
+                const st = getCharMasteryStatus(item.char);
+                counts[st]++;
+                if (st === 'review') reviewList.push(item);
+            });
+
+            const positiveMsg = reviewList.length > 0
+                ? `ตัวอักษรที่เราจะฝึกเพิ่มเติมมี ${reviewList.length} ตัว อีกนิดเดียว เราจะจำได้แล้ว!`
+                : (counts.mastered > 0 ? 'วันนี้ทำได้ดีขึ้นมากเลย! ไม่มีพยัญชนะที่ต้องทบทวนเร่งด่วน' : 'เริ่มฝึกเรียนรู้พยัญชนะในสวน เพื่อสร้างแผนทบทวนเฉพาะตัวกันเถอะ');
+
+            board.innerHTML = `
+                <div style="background: var(--lavender-light); border: 2px solid var(--lavender-primary); padding: 14px 20px; border-radius: var(--radius-md); width: 100%; margin-bottom: 18px; font-weight: 600;">
+                    💜 ${positiveMsg}
+                </div>
+
+                <div class="mastery-legend">
+                    <span class="legend-item status-mastered">⭐ ทำได้ดีแล้ว (${counts.mastered})</span>
+                    <span class="legend-item status-learning">🌱 กำลังเรียนรู้ (${counts.learning})</span>
+                    <span class="legend-item status-review">💛 ควรทบทวน (${counts.review})</span>
+                    <span class="legend-item status-unseen">⚪ ยังไม่ได้ฝึก (${counts.unseen})</span>
+                </div>
+
+                <p style="font-size: 0.9rem; color: var(--text-muted);">กดที่ตัวพยัญชนะในตารางเพื่อฟังเสียงอ่าน หรือกดปุ่ม “เริ่มฝึกทบทวนเฉพาะตัว” ด้านบน</p>
+
+                <div class="mastery-grid">
+                    ${THAI_CONSONANTS.map(item => {
+                        const st = getCharMasteryStatus(item.char);
+                        const label = {
+                            unseen: 'ยังไม่ฝึก',
+                            learning: 'กำลังเรียน',
+                            review: 'ทบทวน',
+                            mastered: 'ทำได้ดีแล้ว'
+                        }[st];
+                        return `
+                            <div class="mastery-cell status-${st}" onclick="AudioEngine.speakChar(getCharObj('${item.char}'))">
+                                <div class="m-char thai-char-hero">${item.char}</div>
+                                <div class="m-label">${label}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        let adaptiveSession = {
+            queue: [],
+            idx: 0,
+            firstTry: true,
+            answered: false
+        };
+
+        function startAdaptiveSession() {
+            // จัดลำดับความสำคัญ: ตัวที่ flagReview / wrong สูง -> learning -> unseen -> สลับกับ mastered
+            let priority = [];
+            let mastered = [];
+
+            THAI_CONSONANTS.forEach(item => {
+                const st = getCharMasteryStatus(item.char);
+                if (st === 'review' || st === 'learning') priority.push(item);
+                else if (st === 'mastered') mastered.push(item);
+            });
+
+            if (priority.length === 0) {
+                // หากไม่มีข้อมูลเพียงพอ ใช้ชุดฝึกพื้นฐาน
+                priority = shuffleArray(THAI_CONSONANTS).slice(0, 6);
+            } else {
+                priority = shuffleArray(priority);
+            }
+
+            // สลับตัวที่ต้องทบทวนกับตัวที่จำได้แล้ว ไม่ให้ซ้ำติดกัน
+            let queue = [];
+            const mShuffled = shuffleArray(mastered);
+            priority.forEach((item, i) => {
+                queue.push(item);
+                if (mShuffled[i] && queue.length < 8) {
+                    queue.push(mShuffled[i]);
+                }
+            });
+
+            adaptiveSession.queue = queue.slice(0, 8);
+            adaptiveSession.idx = 0;
+            renderAdaptiveStep();
+        }
+
+        function renderAdaptiveStep() {
+            const board = document.getElementById('reviewBoard');
+            if (adaptiveSession.idx >= adaptiveSession.queue.length) {
+                addStars(3);
+                board.innerHTML = `
+                    <div style="font-size: 3.5rem;">🌿⭐🌸</div>
+                    <h3 style="font-size: 1.5rem; margin: 10px 0;">ทบทวนเฉพาะตัวเสร็จสิ้นแล้ว!</h3>
+                    <p style="margin-bottom: 18px;">วันนี้ทำได้ดีขึ้นมากเลย มาดูความก้าวหน้าในตารางกัน</p>
+                    <button class="btn-primary" onclick="renderReviewDashboard()">📊 ดูตารางความก้าวหน้า</button>
+                `;
+                return;
+            }
+
+            adaptiveSession.firstTry = true;
+            adaptiveSession.answered = false;
+            const target = adaptiveSession.queue[adaptiveSession.idx];
+            const st = appState.charStats[target.char];
+
+            // ตรวจสอบว่าเคยสับสนกับตัวใดหรือไม่ เพื่อแสดงกล่องเปรียบเทียบก่อนตอบ
+            let confusedChar = null;
+            if (st && st.confusedWith) {
+                const keys = Object.keys(st.confusedWith);
+                if (keys.length > 0) confusedChar = keys[0];
+            }
+            if (!confusedChar && target.confusable && target.confusable.length > 0) {
+                confusedChar = target.confusable[0];
+            }
+
+            const compareObj = confusedChar ? getCharObj(confusedChar) : null;
+            const distractors = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== target.char && c.char !== confusedChar)).slice(0, compareObj ? 2 : 3);
+            const options = shuffleArray([target, ...(compareObj ? [compareObj] : []), ...distractors]);
+
+            board.innerHTML = `
+                <div style="font-weight: 700; color: var(--lavender-dark); margin-bottom: 8px;">
+                    ชุดฝึกทบทวนเฉพาะตัว • ข้อที่ ${adaptiveSession.idx + 1} / ${adaptiveSession.queue.length}
+                </div>
+
+                ${compareObj ? `
+                    <div class="compare-box" style="margin-top: 0; margin-bottom: 16px;">
+                        <div style="width: 100%; font-size: 0.9rem; color: var(--text-muted);">สังเกตความแตกต่างก่อนเลือกคำตอบ</div>
+                        <div class="compare-char-card" style="padding: 10px 20px;">
+                            <div class="thai-char-hero" style="font-size: 3.5rem;">${target.char}</div>
+                            <div style="font-weight: 700;">${target.full}</div>
+                        </div>
+                        <div class="compare-char-card" style="padding: 10px 20px; border-color: var(--blue-primary);">
+                            <div class="thai-char-hero" style="font-size: 3.5rem;">${compareObj.char}</div>
+                            <div style="font-weight: 700;">${compareObj.full}</div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <p style="font-size: 1.15rem; font-weight: 600;">กดฟังเสียง แล้วเลือกตัว <strong>"${target.full}"</strong></p>
+                <button class="btn-blue" style="margin: 10px 0;" onclick="AudioEngine.speakChar(getCharObj('${target.char}'))">🔊 ฟังเสียงอ่าน</button>
+
+                <div class="options-grid four-cols">
+                    ${options.map(opt => `
+                        <button class="option-btn thai-char-hero" id="adp-opt-${opt.char}" onclick="checkAdaptiveAnswer('${opt.char}', '${target.char}')">
+                            ${opt.char}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="adpFeedback" class="feedback-box"></div>
+                <button class="btn-primary" id="adpNextBtn" style="display: none; margin-top: 16px;" onclick="adaptiveSession.idx++; renderAdaptiveStep();">ข้อถัดไป ➡️</button>
+            `;
+        }
+
+        function checkAdaptiveAnswer(chosen, target) {
+            if (adaptiveSession.answered) return;
+            const btn = document.getElementById(`adp-opt-${chosen}`);
+            const fb = document.getElementById('adpFeedback');
+            const targetObj = getCharObj(target);
+
+            if (chosen === target) {
+                adaptiveSession.answered = true;
+                btn.classList.add('correct');
+                playSfx('correct');
+                AudioEngine.speakChar(targetObj);
+                recordAttempt(target, true, adaptiveSession.firstTry);
+                fb.className = 'feedback-box success';
+                fb.textContent = `🎉 เก่งมากเลย! จำตัว ${targetObj.full} ได้แม่นขึ้นแล้ว`;
+                document.getElementById('adpNextBtn').style.display = 'inline-flex';
+            } else {
+                btn.classList.add('wrong');
+                btn.disabled = true;
+                playSfx('wrong');
+                recordAttempt(target, false, adaptiveSession.firstTry, chosen);
+                adaptiveSession.firstTry = false;
+                fb.className = 'feedback-box gentle';
+                fb.textContent = `💛 ตัวนี้คือ ${getCharObj(chosen).full} ลองสังเกตภาพเปรียบเทียบด้านบนแล้วเลือกใหม่อีกครั้งนะ`;
+            }
+        }
+
+        /* ====================================================================
+           15. ACTIVITY 10: FINAL CHALLENGE (พิชิตพยัญชนะไทย 20 ข้อ)
+           ==================================================================== */
+        let challengeState = {
+            useAudio: true,
+            questions: [],
+            idx: 0,
+            answers: [] // { skill, target, chosen, isCorrect }
+        };
+
+        function renderChallengeIntro() {
+            document.getElementById('challengeProgress').textContent = 'พร้อมเริ่มทำแบบประเมิน';
+            document.getElementById('challengeBoard').innerHTML = `
+                <div style="font-size: 3.5rem;">🏆🌼📝</div>
+                <h3 style="font-size: 1.6rem; margin: 10px 0;">แบบประเมินพิชิตพยัญชนะไทย (20 ข้อ)</h3>
+                <p style="max-width: 540px; color: var(--text-muted); margin-bottom: 20px;">
+                    วัดทักษะครบทั้ง 4 ด้าน ได้แก่ การรู้จักรูปพยัญชนะ (5 ข้อ) การฟังเสียง (5 ข้อ) การจับคู่คำเรียก (5 ข้อ) และการเรียงลำดับ (5 ข้อ)
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" onclick="startChallenge(true)">▶️ เริ่มทำแบบประเมิน (ครบ 4 ทักษะ)</button>
+                    <button class="btn-outline" onclick="startChallenge(false)">🔇 ทำแบบประเมิน (โหมดไม่ใช้เสียง)</button>
+                </div>
+            `;
+        }
+
+        function startChallenge(useAudio) {
+            challengeState.useAudio = useAudio;
+            challengeState.idx = 0;
+            challengeState.answers = [];
+
+            const shuffled = shuffleArray(THAI_CONSONANTS);
+            let qList = [];
+
+            // 1. การรู้จักรูปพยัญชนะ (แยกตัวคล้าย) 5 ข้อ
+            for (let i = 0; i < 5; i++) {
+                const t = shuffled[i];
+                const dist = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== t.char)).slice(0, 3);
+                qList.push({
+                    skill: 'รูปพยัญชนะ',
+                    prompt: `ข้อใดคือพยัญชนะ "${t.full}"`,
+                    target: t.char,
+                    options: shuffleArray([t, ...dist]).map(o => ({ val: o.char, label: o.char, isBig: true }))
+                });
+            }
+
+            // 2. การฟังและเลือกพยัญชนะ 5 ข้อ (หรือเปลี่ยนเป็นจับคู่ภาพ/คำหากปิดเสียง)
+            for (let i = 5; i < 10; i++) {
+                const t = shuffled[i];
+                const dist = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== t.char)).slice(0, 3);
+                if (useAudio) {
+                    qList.push({
+                        skill: 'ทักษะการฟัง',
+                        prompt: 'กดฟังเสียงอ่าน แล้วเลือกพยัญชนะที่ได้ยิน',
+                        audioChar: t,
+                        target: t.char,
+                        options: shuffleArray([t, ...dist]).map(o => ({ val: o.char, label: o.char, isBig: true }))
+                    });
+                } else {
+                    qList.push({
+                        skill: 'รูปพยัญชนะ (แทนการฟัง)',
+                        prompt: `ภาพ ${t.emoji} "${t.word}" ตรงกับพยัญชนะตัวใด`,
+                        target: t.char,
+                        options: shuffleArray([t, ...dist]).map(o => ({ val: o.char, label: o.char, isBig: true }))
+                    });
+                }
+            }
+
+            // 3. การจับคู่คำเรียก 5 ข้อ
+            for (let i = 10; i < 15; i++) {
+                const t = shuffled[i];
+                const dist = shuffleArray(THAI_CONSONANTS.filter(c => c.char !== t.char)).slice(0, 3);
+                qList.push({
+                    skill: 'คำเรียกประจำตัว',
+                    prompt: `พยัญชนะ "${t.char}" มีคำเรียกประจำตัวว่าอย่างไร`,
+                    target: t.char,
+                    options: shuffleArray([t, ...dist]).map(o => ({ val: o.char, label: `${o.emoji} ${o.word}`, isBig: false }))
+                });
+            }
+
+            // 4. การเรียงลำดับและเติมพยัญชนะ 5 ข้อ
+            for (let i = 15; i < 20; i++) {
+                const start = (i * 7) % (THAI_CONSONANTS.length - 4);
+                const seq = THAI_CONSONANTS.slice(start, start + 4);
+                const t = seq[2];
+                const dist = shuffleArray(THAI_CONSONANTS.filter(c => !seq.some(s => s.char === c.char))).slice(0, 3);
+                qList.push({
+                    skill: 'การเรียงลำดับ',
+                    prompt: `เติมพยัญชนะที่หายไป: ${seq[0].char}  ${seq[1].char}  [ ___ ]  ${seq[3].char}`,
+                    target: t.char,
+                    options: shuffleArray([t, ...dist]).map(o => ({ val: o.char, label: o.char, isBig: true }))
+                });
+            }
+
+            challengeState.questions = qList;
+            renderChallengeQuestion();
+        }
+
+        function renderChallengeQuestion() {
+            const board = document.getElementById('challengeBoard');
+            const total = challengeState.questions.length;
+
+            if (challengeState.idx >= total) {
+                renderChallengeSummary();
+                return;
+            }
+
+            document.getElementById('challengeProgress').textContent = `ข้อที่ ${challengeState.idx + 1} / ${total}`;
+            const q = challengeState.questions[challengeState.idx];
+
+            board.innerHTML = `
+                <span class="category-badge" style="background: var(--yellow-light); color: var(--yellow-dark); margin-bottom: 10px;">
+                    ด้านที่ประเมิน: ${q.skill}
+                </span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 14px;">${q.prompt}</h3>
+
+                ${q.audioChar ? `
+                    <button class="big-speaker-btn" onclick="AudioEngine.speakChar(getCharObj('${q.audioChar.char}'))">🔊</button>
+                ` : ''}
+
+                <div class="options-grid">
+                    ${q.options.map(opt => `
+                        <button class="option-btn ${opt.isBig ? 'thai-char-hero' : ''}" style="${opt.isBig ? '' : 'font-size: 1.4rem;'}"
+                            onclick="submitChallengeAnswer('${opt.val}')">
+                            ${opt.label}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function submitChallengeAnswer(chosenVal) {
+            const q = challengeState.questions[challengeState.idx];
+            const isCorrect = chosenVal === q.target;
+
+            challengeState.answers.push({
+                skill: q.skill,
+                target: q.target,
+                chosen: chosenVal,
+                isCorrect
+            });
+
+            // บันทึกข้อมูลการเรียนรู้จริงเข้าสู่ระบบติดตามผล
+            recordAttempt(q.target, isCorrect, true, isCorrect ? null : chosenVal);
+
+            challengeState.idx++;
+            renderChallengeQuestion();
+        }
+
+        function renderChallengeSummary() {
+            document.getElementById('challengeProgress').textContent = 'สรุปผลการประเมิน';
+            const total = challengeState.answers.length;
+            const correctCount = challengeState.answers.filter(a => a.isCorrect).length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            if (correctCount > 0) addStars(Math.ceil(correctCount / 4));
+
+            // สรุปแยกตามทักษะ
+            const skillStats = {};
+            const wrongChars = [];
+
+            challengeState.answers.forEach(a => {
+                if (!skillStats[a.skill]) skillStats[a.skill] = { total: 0, correct: 0 };
+                skillStats[a.skill].total++;
+                if (a.isCorrect) skillStats[a.skill].correct++;
+                else if (!wrongChars.includes(a.target)) wrongChars.push(a.target);
+            });
+
+            const board = document.getElementById('challengeBoard');
+            board.innerHTML = `
+                <div style="font-size: 3.5rem;">🏆🌟💐</div>
+                <h3 style="font-size: 1.7rem; margin: 8px 0;">ผลการทำกิจกรรม พิชิตพยัญชนะไทย</h3>
+                <div style="font-size: 2.2rem; font-weight: 700; color: var(--pink-dark); margin: 8px 0;">
+                    ${correctCount} / ${total} คะแนน (${percent}%)
+                </div>
+
+                ${!challengeState.useAudio ? `<div class="feedback-box gentle" style="display:block; margin-bottom: 14px;">หมายเหตุ: รอบนี้ทำในโหมดไม่ใช้เสียง จึงไม่ได้ประเมินทักษะการฟัง</div>` : ''}
+
+                <div style="width: 100%; max-width: 560px; text-align: left; background: var(--bg-soft); padding: 16px; border-radius: var(--radius-md); margin: 12px 0;">
+                    <h4 style="margin-bottom: 8px;">📊 ผลการทำกิจกรรมแยกตามทักษะ</h4>
+                    ${Object.keys(skillStats).map(sk => `
+                        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border-soft);">
+                            <span>${sk}</span>
+                            <strong>${skillStats[sk].correct} / ${skillStats[sk].total} ข้อ</strong>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div style="width: 100%; max-width: 560px; text-align: left; background: var(--pink-light); padding: 16px; border-radius: var(--radius-md); margin: 12px 0;">
+                    <h4 style="margin-bottom: 6px;">🌱 พยัญชนะที่ควรฝึกเพิ่มเติม</h4>
+                    <p style="font-size: 1.2rem; font-weight: 700;">
+                        ${wrongChars.length > 0 ? wrongChars.map(c => getCharObj(c).full).join(' , ') : 'ยอดเยี่ยมมาก! ตอบถูกครบทุกตัวในรอบนี้'}
+                    </p>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 540px; margin: 10px 0 18px;">
+                    * ผลคะแนนนี้เป็นผลจากการทำกิจกรรมในรอบนี้เท่านั้น ไม่ใช่การรับรองว่านักเรียนจดจำพยัญชนะทั้ง 44 ตัวได้ครบถ้วน
+                </p>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-secondary" onclick="navigateTo('review')">🌿 ไปฝึกทบทวนเฉพาะตัว</button>
+                    <button class="btn-primary" onclick="renderChallengeIntro()">🔄 ทำแบบประเมินอีกครั้ง</button>
+                </div>
+            `;
+        }
+
+        /* ====================================================================
+           16. TEACHER & AUDIO MODAL CONTROLS
+           ==================================================================== */
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            if (id === 'audioModal') {
+                AudioEngine.loadVoices();
+                renderTtsTestGrid();
+            }
+            if (id === 'teacherModal') {
+                updateGlobalUI();
+                document.getElementById('resetConfirmArea').innerHTML = `
+                    <button class="btn-outline" style="border-color: var(--pink-dark); color: var(--pink-dark);" onclick="showResetConfirm()">
+                        🗑️ รีเซ็ตข้อมูลการเรียนรู้ทั้งหมด
+                    </button>
+                `;
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function renderTtsTestGrid() {
+            const grid = document.getElementById('ttsAllGrid');
+            if (!grid) return;
+            grid.innerHTML = THAI_CONSONANTS.map(c => `
+                <button class="tts-mini-btn thai-char-hero" onclick="AudioEngine.speakChar(getCharObj('${c.char}'))" title="${c.full}">
+                    ${c.char}
+                </button>
+            `).join('');
+        }
+
+        function testDefaultAudio() {
+            AudioEngine.speak('กอ ไก่ ขอ ไข่');
+        }
+
+        function refreshVoices() {
+            AudioEngine.loadVoices();
+            showToast('ค้นหารายการเสียงในอุปกรณ์แล้ว');
+        }
+
+        function onVoiceChange() {
+            const select = document.getElementById('voiceSelect');
+            appState.selectedVoiceURI = select.value;
+            saveState();
+            testDefaultAudio();
+        }
+
+        function setSpeechRate(rate) {
+            appState.speechRate = rate;
+            document.getElementById('rateSlow').classList.toggle('active', rate < 0.8);
+            document.getElementById('rateNormal').classList.toggle('active', rate >= 0.8);
+            saveState();
+            testDefaultAudio();
+        }
+
+        function toggleSfx() {
+            appState.sfxEnabled = !appState.sfxEnabled;
+            const btn = document.getElementById('toggleSfxBtn');
+            btn.classList.toggle('active', appState.sfxEnabled);
+            btn.textContent = appState.sfxEnabled ? '🔔 เปิดเสียงเอฟเฟกต์อยู่' : '🔕 ปิดเสียงเอฟเฟกต์อยู่';
+            saveState();
+            if (appState.sfxEnabled) playSfx('correct');
+        }
+
+        function setGlobalCharSet(val) {
+            appState.selectedSet = val;
+            saveState();
+            showToast('บันทึกชุดพยัญชนะเริ่มต้นแล้ว');
+        }
+
+        function setQuestionCount(num) {
+            appState.questionCount = num;
+            [5, 10, 20].forEach(n => {
+                document.getElementById(`qCount${n}`).classList.toggle('active', n === num);
+            });
+            saveState();
+            showToast(`ตั้งค่าจำนวนข้อต่อรอบเป็น ${num} ข้อ`);
+        }
+
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            } catch (e) {
+                showToast('เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ');
+            }
+        }
+
+        function showResetConfirm() {
+            document.getElementById('resetConfirmArea').innerHTML = `
+                <div class="feedback-box gentle" style="display: block; margin-top: 0;">
+                    <p style="margin-bottom: 10px;">ต้องการลบข้อมูลดาว ดอกไม้ และความก้าวหน้าทั้งหมดเพื่อเริ่มสอนนักเรียนคนใหม่ใช่หรือไม่?</p>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-primary" onclick="executeResetData()">✅ ยืนยันการรีเซ็ต</button>
+                        <button class="btn-outline" onclick="openModal('teacherModal')">ยกเลิก</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function executeResetData() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            appState.stars = 0;
+            appState.flowers = [];
+            appState.charStats = {};
+            loadState();
+            saveState();
+            closeModal('teacherModal');
+            navigateTo('home');
+            showToast('รีเซ็ตข้อมูลการเรียนรู้เรียบร้อยแล้ว');
+        }
+
+        /* ====================================================================
+           17. INITIALIZATION ON WINDOW LOAD
+           ==================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            AudioEngine.init();
+            updateGlobalUI();
+
+            // Sync settings UI
+            document.getElementById('rateSlow').classList.toggle('active', appState.speechRate < 0.8);
+            document.getElementById('rateNormal').classList.toggle('active', appState.speechRate >= 0.8);
+            const sfxBtn = document.getElementById('toggleSfxBtn');
+            sfxBtn.classList.toggle('active', appState.sfxEnabled);
+            sfxBtn.textContent = appState.sfxEnabled ? '🔔 เปิดเสียงเอฟเฟกต์อยู่' : '🔕 ปิดเสียงเอฟเฟกต์อยู่';
+            [5, 10, 20].forEach(n => {
+                document.getElementById(`qCount${n}`).classList.toggle('active', n === appState.questionCount);
+            });
+        });
+    </script>
+</body>
+</html>
